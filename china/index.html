@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU-ASTRO 黄历: Chinese calendar, twelve animals, Four Pillars</title>
+<meta name="description" content="今日黄历、十二生肖、四柱八字、五行与节日。Chinese almanac for every day, twelve animals, Four Pillars (BaZi) and festivals, in Chinese, English, German, French, Spanish and Italian.">
+<meta name="theme-color" content="#12061c"><link rel="canonical" href="https://eu-astro.com/china/">
+<link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header><div class="in"><a class="logo" href="#heute">EU·ASTRO <span class="zh" lang="zh">黄历</span></a>
+<nav><a href="#heute" data-w="nHeute"></a><a href="#kalender" data-w="nKal"></a><a href="#tiere" data-w="nTier"></a><a href="#saeulen" data-w="nS"></a><a href="#elemente" data-w="nE"></a><a href="#feste" data-w="nF"></a></nav>
+<div class="spr" id="spr"><button data-l="0" lang="zh">中文</button><button data-l="1" lang="en">English</button><span class="weitere"><button data-l="2" lang="de" aria-label="Deutsch">DE</button><button data-l="3" lang="fr" aria-label="Français">FR</button><button data-l="4" lang="es" aria-label="Español">ES</button><button data-l="5" lang="it" aria-label="Italiano">IT</button></span></div></div></header>
+<main>
+<section class="hero" id="heute"><div class="in"><div><h1 data-w="titel"></h1><p class="ort" id="hDatum"></p><p id="hText"></p><div class="kn"><a class="btn" href="#kalender" data-w="zumKal"></a><a class="btn zwei" href="#saeulen" data-w="zuS"></a></div></div>
+<svg id="rad" viewBox="0 0 640 640" role="group"></svg></div><button class="halt" id="halt" aria-pressed="false"></button></section>
+
+<section class="band" id="kalender"><div class="in"><div class="kopf"><h2 data-w="kalT"></h2><p data-w="kalP"></p></div>
+<div class="kal"><div class="monat"><div class="mk"><button id="mz" type="button">‹</button><h3 id="mName" aria-live="polite"></h3><button id="mv" type="button">›</button></div><div class="wt" id="wt" aria-hidden="true"></div><div class="tage" id="tage"></div></div>
+<article class="blatt" id="blatt" aria-live="polite"></article></div></div></section>
+
+<section class="band" id="tiere"><div class="in"><div class="kopf"><h2 data-w="tierT"></h2><p data-w="tierP"></p></div><div class="zwoelf" id="zwoelf"></div><div class="les" id="les"></div></div></section>
+
+<section class="band" id="saeulen"><div class="in"><div class="kopf"><h2 data-w="sT"></h2><p data-w="sP"></p></div>
+<div class="zwei-sp"><form id="form"><label><span data-w="gDat"></span><input type="date" id="gDat" min="1901-01-01" max="2099-12-31" value="1990-08-15" required></label><label><span data-w="gZeit"></span><input type="time" id="gZeit" value="06:30" required></label><label><span data-w="gOrt"></span><select id="gOrt"></select></label><label class="ha"><input type="checkbox" id="gOhne"><span data-w="gOhne"></span></label><button class="btn" data-w="gLos"></button><p class="klein" id="bsp"></p></form><div id="aus" aria-live="polite"></div></div></div></section>
+
+<section class="band" id="elemente"><div class="in"><div class="kopf"><h2 data-w="eT"></h2><p data-w="eP"></p></div><div class="fuenf" id="fuenf"></div><svg id="kreis" viewBox="0 0 520 500" role="img"></svg></div></section>
+
+<section class="band" id="feste"><div class="in"><div class="kopf"><h2 data-w="fT"></h2><p data-w="fP"></p></div><ul class="fl" id="fl"></ul></div></section>
+</main>
+<footer><div class="in"><p data-w="hin"></p><div><a href="rechtliches.html" data-w="recht"></a><a id="lWest" href="../en/" data-w="west"></a><a href="../indien/" data-w="ind"></a><a id="lBur" href="https://myburano.com/burano/?lang=en" rel="noopener" data-w="bur"></a></div></div></footer>
+<script src="kalender.js?v=1"></script><script src="texte.js?v=1"></script><script src="seite.js?v=1"></script><script src="licht.js?v=1"></script><script src="zaehler.js" defer></script>
+</body>
+</html>
