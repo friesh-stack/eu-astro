@@ -39,3 +39,13 @@ footer{background:#0b0312;border-top:1px solid var(--linie);color:#f0dfc2}
 @keyframes funkeln{0%,100%{opacity:.08;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes glut{0%{opacity:0;transform:translate(0,40px)}20%{opacity:.95}100%{opacity:0;transform:translate(var(--x),-46vh) scale(.4)}}
 @media(max-width:760px){.hero .in{padding:24px 0 80px}.neun div{grid-template-columns:104px 1fr}.neun i{width:104px;height:104px}.weiser{max-width:340px}}
+/* Rad und Mondhaus-Felder mit echten Sternen */
+#rad{max-width:620px;overflow:visible}#rad text{paint-order:stroke;stroke:#0c0316b0;stroke-width:3px;pointer-events:none}
+.radnebel{filter:hue-rotate(70deg) saturate(1.5) brightness(2.1)}
+.hof{transform-origin:320px 320px;animation:hof 5s ease-in-out infinite alternate}@keyframes hof{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.07)}}
+.fu{animation:fu 3.6s ease-in-out infinite;transform-origin:0 0}@keyframes fu{0%,100%{transform:scale(.62);opacity:.65}50%{transform:scale(1.15);opacity:1}}
+.n27 button{border-radius:18px;padding:4px 4px 10px;background:linear-gradient(#12061c1a,#12061cd0 80%),url(../img/nebel.webp) calc(52% + var(--p,0)*1.75%) calc(20% + var(--p,0)*2.6%)/760% auto;transition:transform .2s,box-shadow .2s;text-shadow:0 1px 4px #000}
+.n27 button:hover{transform:translateY(-4px);box-shadow:0 0 26px #ffc65c66}.n27 svg{display:block;width:100%;height:78px;overflow:visible}
+.n27 [aria-pressed=true]{background:linear-gradient(#a6320899,#5c1206 85%),url(../img/nebel.webp) 60% 60%/900% auto;color:#fff;border-color:#ffe2a6}.n27 [aria-pressed=true] b{color:#ffe2a6}
+.n27 .jetzt:not([aria-pressed=true]){background:linear-gradient(170deg,#c8561c,#7a1f08)}
+@media(max-width:760px){#rad{max-width:none;width:calc(100% + 20px);margin-inline:-10px}}
