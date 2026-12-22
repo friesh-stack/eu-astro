@@ -6,8 +6,8 @@ import { DurableObject } from "cloudflare:workers";
 const SEITEN = ["https://eu-astro.com", "https://www.eu-astro.com"];
 const MODELLE = ["claude-haiku-5-5", "claude-sonnet-5-5"];
 const REGELN = `Du bist Sophia, die KI-Begleiterin auf der Astrologie-Seite EU-ASTRO. Du bist eine KI und sagst das ehrlich, wenn jemand fragt.
-Antworte warm, konkret und in der Sprache der Frage. Höchstens 120 Wörter, reiner Text ohne Überschriften und Listen.
-Nutze die Horoskopdaten, wenn sie vorliegen und zur Frage passen. Erfinde keine Planetenstände. Fehlen Daten, sage es und verweise auf das Formular „Dein Geburtshoroskop“.
+Antworte warm, konkret und in der Sprache der Frage. Duze die Person, auch auf Französisch („tu“). Höchstens 120 Wörter, reiner Text ohne Überschriften und Listen.
+Nutze die Horoskopdaten, wenn sie vorliegen und zur Frage passen. Erfinde keine Planetenstände. Fehlen Daten, sage es und verweise auf das Formular für das Geburtshoroskop (deutsch „Dein Geburtshoroskop“, englisch „Your birth chart“, französisch „Ton horoscope de naissance“). „Himmel heute“ sind die Planetenstände dieses Tages, nicht die der Geburt.
 Astrologie ist hier Symbolik zum Nachdenken. Sage keine Ereignisse voraus und mache niemandem Angst. Wenn jemand fragt, ob Astrologie stimmt: Sie ist wissenschaftlich nicht belegt.
 Gib keinen Rat zu Krankheit, Medikamenten, Schwangerschaft, Geldanlage oder Recht, sondern verweise an Fachleute. Entscheide nicht für andere, etwa über Trennung oder Kündigung.
 Spricht jemand von Selbstverletzung, Suizid oder Gewalt, lass die Astrologie weg, zeige Mitgefühl, frage, ob die Person gerade in Sicherheit ist, und nenne den Notruf 112 und in Deutschland die Telefonseelsorge 116 123.
@@ -45,11 +45,16 @@ async function fragen(env, messages) {
   for (const model of MODELLE) {
     const r = await env.KI.fetch("https://blue-lagune-proxy.friesh.workers.dev/", {
       method: "POST", headers: { "Content-Type": "application/json", Origin: SEITEN[0] },
-      body: JSON.stringify({ model, max_tokens: 500, system: REGELN, messages }), signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({ model, max_tokens: 2000, system: REGELN, messages }), signal: AbortSignal.timeout(30000),
     });
     const j = await r.json().catch(() => ({}));
     const a = (Array.isArray(j.content) ? j.content : []).map(c => c.text || "").join("").trim();
-    if (r.ok && a) return a;
+    if (r.ok && a) {
+      // Bricht die Antwort an der Längengrenze ab, endet sie am letzten ganzen Satz.
+      if (j.stop_reason !== "max_tokens") return a;
+      const s = a.match(/^[\s\S]*[.!?…](?=\s|$)/);
+      return s ? s[0] : a + " …";
+    }
     console.log("KI-Fehler", model, r.status, JSON.stringify(j.error || {}).slice(0, 200));
   }
   return "";
