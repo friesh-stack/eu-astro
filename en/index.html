@@ -249,7 +249,28 @@ body:has(.motion-paused) :is(.stern-dreh,.rad-dreh,.funkel),.motion-paused :is(.
 @media(max-width:640px){.nacht .calendar-days button{height:52px;border-radius:9px}.calendar-days button svg{width:19px;height:19px}}
 #filledResult{min-width:0}.result.nacht{grid-template-columns:minmax(0,1fr)}.nacht .result-head{flex-wrap:wrap}
 /* KI-Hinweis klein und zurückhaltend */
-.beratung figcaption{right:8px;bottom:5px;background:none;padding:0;font-size:.62rem;line-height:1.2;color:#ffffffc7;text-shadow:0 0 3px #000,0 1px 2px #000}
+.beratung figcaption{z-index:3;right:8px;bottom:5px;background:none;padding:0;font-size:.62rem;line-height:1.2;color:#ffffffc7;text-shadow:0 0 3px #000,0 1px 2px #000}
+/* Lebendige Fotos: Flammen, Lampen, Kugel, Rauch und Sterne liegen genau auf den Lichtern im Bild */
+.lebt{overflow:hidden}.kamera{position:absolute;inset:0;animation:kamera 26s ease-in-out infinite alternate}
+@keyframes kamera{from{transform:scale(1.01)}to{transform:scale(1.06) translate(-.8%,-.6%)}}
+.szene{position:absolute;pointer-events:none}.szene>*{position:absolute;left:var(--x);top:var(--y)}
+.szene .schein{width:var(--g);aspect-ratio:1;margin:calc(var(--g)/-2);border-radius:50%;background:radial-gradient(circle,#ffdc9ce6 0,#ffab4a80 18%,#ff8a2433 45%,transparent 70%);mix-blend-mode:screen;animation:flacker var(--d) linear var(--v) infinite}
+@keyframes flacker{0%,100%{opacity:.62;transform:scale(1)}9%{opacity:.88;transform:scale(1.06)}17%{opacity:.5;transform:scale(.94)}26%{opacity:.95;transform:scale(1.09)}38%{opacity:.7;transform:scale(1)}47%{opacity:1;transform:scale(1.12)}58%{opacity:.56;transform:scale(.95)}71%{opacity:.9;transform:scale(1.05)}84%{opacity:.66;transform:scale(.99)}}
+.szene .lampe{width:var(--g);aspect-ratio:1;margin:calc(var(--g)/-2);border-radius:50%;background:radial-gradient(circle,#ffd899b3 0,#ffb35a59 35%,transparent 70%);mix-blend-mode:screen;animation:glimm var(--d) ease-in-out var(--v) infinite alternate}
+@keyframes glimm{from{opacity:.3}to{opacity:.95}}
+.szene .flamme{width:3.4%;height:10%;margin:-6.4% 0 0 -1.7%;transform-origin:50% 82%;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 45%,transparent 98%);mask:radial-gradient(ellipse 50% 50%,#000 45%,transparent 98%);animation:zuengeln var(--d) ease-in-out var(--v) infinite}
+@keyframes zuengeln{0%,100%{transform:scale(1.04,1.02) skewX(0)}15%{transform:scale(.96,1.16) skewX(3deg)}30%{transform:scale(1.1,1) skewX(-4deg)}48%{transform:scale(.98,1.22) skewX(2deg)}63%{transform:scale(1.08,1.06) skewX(5deg)}82%{transform:scale(1,1.14) skewX(-3deg)}}
+.szene .kugel{width:var(--g);aspect-ratio:1;margin:calc(var(--g)/-2);border-radius:50%;overflow:hidden;mix-blend-mode:screen}
+.szene .kugel::before{content:'';position:absolute;inset:-25%;background:radial-gradient(circle at 34% 34%,#cfe2ffb3,transparent 28%),radial-gradient(circle at 68% 62%,#b68cffa6,transparent 32%),radial-gradient(circle at 40% 74%,#ffc98499,transparent 26%);animation:kugeldreh 11s linear infinite}
+@keyframes kugeldreh{to{transform:rotate(360deg)}}
+.szene .stern{width:var(--g);aspect-ratio:1;margin:calc(var(--g)/-2);background:radial-gradient(circle,#fff 0 8%,#ffe2a0b3 16%,transparent 50%),linear-gradient(90deg,transparent 47%,#ffeec4 50%,transparent 53%),linear-gradient(transparent 47%,#ffeec4 50%,transparent 53%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);mix-blend-mode:screen;animation:bildstern var(--d) ease-in-out var(--v) infinite}
+@keyframes bildstern{0%,55%,100%{opacity:0;transform:scale(.4)}75%{opacity:1;transform:scale(1.1)}}
+.szene .rauch{width:3.4%;height:26%;margin:-26% 0 0 -1.7%;transform-origin:50% 100%;background:radial-gradient(ellipse 34% 50% at 50% 60%,#e9eefb73,transparent 100%);filter:blur(4px);mix-blend-mode:screen;animation:rauch 7s ease-out var(--v) infinite}
+@keyframes rauch{0%{opacity:0;transform:translateY(30%) scale(.45,.5)}25%{opacity:.75}100%{opacity:0;transform:translate(60%,-32%) scale(2.1,1.25) rotate(9deg)}}
+.szene .atem{width:30%;height:27%;margin:-13.5% 0 0 -15%;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 35%,transparent 96%);mask:radial-gradient(ellipse 50% 50%,#000 35%,transparent 96%);transform-origin:50% 90%;animation:atem 3.8s ease-in-out infinite}
+@keyframes atem{50%{transform:scale(1.006,1.026)}}
+.motion-paused .kamera,.motion-paused .szene *,.motion-paused .szene *::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.szene .flamme,.szene .atem,.szene .stern,.szene .rauch{display:none}.szene *::before{animation:none!important}}
 </style>
 <style data-source="embedded-images">
 :root {
@@ -1198,6 +1219,28 @@ skyNow();setInterval(skyNow,6e5);
    g+=`<path d="M${p(68,b)}L${p(118,b)}" stroke="#d9b26f" stroke-opacity=".5"/><g transform="translate(${p(93,a)})"><text y="8" text-anchor="middle" font-size="24" fill="#ffd98c" font-family="Segoe UI Symbol,Noto Sans Symbols,Noto Sans Symbols 2,sans-serif">${String.fromCodePoint(0x2648+i)}\uFE0E</text></g>`}
   let st="";for(let i=0;i<16;i++)st+=`<path d="M0-${i%2?42:52}L3-28L-3-28Z" transform="rotate(${i*22.5})" fill="#ffd98c" fill-opacity="${i%2?.55:.95}"/>`;
   w.innerHTML=`<svg viewBox="-125 -125 250 250"><circle r="119" fill="#0b1430" fill-opacity=".6" stroke="#ffd98c" stroke-width="1.5"/><circle r="68" fill="none" stroke="#d9b26f" stroke-opacity=".6"/><g class="tierring">${g}</g><g class="tierring-sonne">${st}<circle r="25" fill="#ffd98c"/><circle r="25" fill="none" stroke="#fff3d6" stroke-width="2"/></g></svg>`}
+})();
+(()=>{
+ // Lichter in den Fotos. Angaben in Prozent des ganzen Bildes: [x, y, Größe]
+ const B=[
+ ["schreibtisch",{flamme:[[14.7,30.4],[57.1,35.2],[90.7,38.9],[96.3,53.5],[89.8,62.9]],schein:[[14.7,30.4,20],[57.1,35.2,20],[90.7,38.9,13],[96.3,53.5,19],[89.8,62.9,19]],kugel:[[28.2,75,7.8]],atem:[[74,73]],stern:[[69.6,19,3],[63,15,3],[82,88,3]]}],
+ ["kristallkugel",{flamme:[[67.8,44.3],[49.2,47.2],[84.9,26.1]],schein:[[67.8,44.3,19],[49.2,47.2,12],[84.9,26.1,15]],lampe:[[26,25,24],[98,33,28],[52,42,12],[31,31,9]],kugel:[[52.9,59.8,6.6]],rauch:[[64.3,72]],
+  stern:[[44.5,10.6],[48.2,29.8],[43.9,16.8],[50.2,21.3],[45.7,25.2],[43.8,33.2],[73.8,17],[77.4,30.3],[71.6,22.8],[74.6,25.1],[72,7.8],[67,8.3],[89.1,9.7],[95,16.1],[97.2,11.9],[93.4,8.2],[84.9,16.4],[92.9,65.2],[96.5,77.1],[89.7,74.6],[70.7,64.5,5],[74,63.8,4.5],[77.8,64.5,5]]}],
+ ["sophia",{schein:[[12.4,97.4,20]],lampe:[[11.9,52.5,30],[5,41,22]],stern:[[86.9,15.1],[93.8,11.8],[73.1,8],[97.2,16.9],[69.2,4.3],[78.3,9.8],[91.4,8],[95,26,4],[88,31,4],[53.6,61.5,3.4],[80.3,93.1],[86.4,93],[97.9,92.4],[7,96,6]]}]];
+ let s=5;const z=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(const[name,L]of B){const img=document.querySelector(`img[src*="img/${name}.webp"]`);if(!img)continue;
+  const box=img.parentElement,k=document.createElement("div"),sz=document.createElement("div");box.classList.add("lebt");k.className="kamera";sz.className="szene";sz.setAttribute("aria-hidden","true");
+  img.before(k);k.append(img,sz);const teile=[];
+  for(const art in L)for(const[x,y,g]of L[art]){const e=document.createElement("i");e.className=art;
+   const d={flamme:.9+z()*.6,schein:1.7+z()*1.4,lampe:2.6+z()*3,stern:3+z()*4.5}[art]||6;
+   e.style.cssText=`--x:${x}%;--y:${y}%;--g:${g||3.6}%;--d:${d.toFixed(2)}s;--v:-${(z()*7).toFixed(2)}s`;sz.append(e);
+   if(art==="rauch")for(const v of[-2.3,-4.6]){const c=e.cloneNode();c.style.setProperty("--v",v+"s");sz.append(c)}
+   if(art==="flamme"||art==="atem")teile.push([e,x,y])}
+  const passt=()=>{const W=box.clientWidth,H=box.clientHeight,w=img.naturalWidth,h=img.naturalHeight;if(!W||!w)return;
+   const f=Math.max(W/w,H/h),bw=w*f,bh=h*f,p=getComputedStyle(img).objectPosition.split(" ").map(parseFloat),l=(W-bw)*p[0]/100,o=(H-bh)*p[1]/100;
+   sz.style.cssText=`left:${l}px;top:${o}px;width:${bw}px;height:${bh}px`;
+   for(const[e]of teile){e.style.backgroundImage=`url("${img.currentSrc||img.src}")`;e.style.backgroundSize=`${bw}px ${bh}px`;e.style.backgroundPosition=`${-e.offsetLeft}px ${-e.offsetTop}px`}};
+  img.complete?passt():0;img.addEventListener("load",passt);new ResizeObserver(passt).observe(box)}
 })();
 </script>
 </body></html>
