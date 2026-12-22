@@ -1,0 +1,41 @@
+/* Mystischer Fotolook. Sobald eigene Fotos da sind, nur die Zeilen --foto-… ändern, z. B. url(bild/held.webp) */
+:root{--foto-held:url(../img/nebel.webp);--foto-pan:url(../img/nebel.webp);--foto-ras:url(../img/nebel.webp);--foto-kun:url(../img/nebel.webp);--foto-nak:url(../img/nebel.webp);--foto-gra:url(../img/nebel.webp);--foto-fes:url(../img/nebel.webp);
+--gold:#e9bd6a;--hell:#fff1d2;--nacht:#12061c;--glas:#160822c7;--linie:#e9bd6a4d;--leise:#dcc7a6;color-scheme:dark}
+body{background:var(--nacht);color:var(--hell)}
+h1,h2,h3{color:#ffe2a6;text-shadow:0 2px 26px #0009}
+header{background:#12061ceb;border-bottom:1px solid var(--linie)}
+button,.btn{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c}
+.spr button{background:transparent;color:inherit}.spr button[aria-pressed=true]{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c}
+select,input{background:#12061cd9;color:#fff;border:1px solid #e9bd6a80}select option{background:#1b0b28;color:#fff}
+.hero,.band{background:none;isolation:isolate}
+.hero::before,.band::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--foto) var(--lage,50% 50%)/cover no-repeat;filter:var(--ton,none)}
+.hero::after,.band::after{content:'';position:absolute;inset:0;z-index:-1;background:var(--schleier)}
+.hero{--foto:var(--foto-held);--ton:hue-rotate(72deg) saturate(1.25) brightness(1.5);--schleier:radial-gradient(ellipse 60% 34% at 50% 104%,#ff9a3cb0,#d9481f59 45%,transparent 75%),linear-gradient(#12061ce0,#3a0c3c52 30%,transparent 60%,#12061c 100%);min-height:min(860px,100vh)}
+.hero::before{animation:atmen 60s ease-in-out infinite alternate;transform-origin:70% 60%}@keyframes atmen{to{transform:scale(1.16) rotate(1.6deg)}}
+.hero .in{padding:56px max(0px,1vw) 90px}.hero .btn.zwei{background:#12061cb0;color:#ffe2a6;border:1px solid #e9bd6a99}
+#rad{filter:drop-shadow(0 0 46px #ff9d3c66)}.halt{background:#12061cb8;color:#ffe2a6;border:1px solid var(--linie)}
+.pan{--foto:var(--foto-pan);--lage:80% 20%;--ton:hue-rotate(120deg) saturate(1.3) brightness(1.2);--schleier:linear-gradient(#12061c,#4a14207a 30%,#4a142066 70%,#12061c)}
+.ras{--foto:var(--foto-ras);--lage:30% 60%;--ton:hue-rotate(60deg) saturate(1.3) brightness(1.3);--schleier:linear-gradient(#12061c,#3b0a3d7a 30%,#3b0a3d66 70%,#12061c)}
+.kun{--foto:var(--foto-kun);--lage:90% 80%;--ton:hue-rotate(20deg) saturate(1.1) brightness(1.1);--schleier:linear-gradient(#12061c,#1a0b3f8c 20%,#1a0b3f8c 80%,#12061c)}
+.nak{--foto:var(--foto-nak);--lage:60% 40%;--ton:hue-rotate(-40deg) saturate(1.2) brightness(1.3);--schleier:linear-gradient(#12061c,#04302f7a 25%,#04302f7a 75%,#12061c)}
+.gra{--foto:var(--foto-gra);--lage:100% 50%;--ton:brightness(1.1);--schleier:linear-gradient(#12061c,#08051c80 25%,#08051c80 75%,#12061c)}
+.fes{--foto:var(--foto-fes);--lage:70% 70%;--ton:hue-rotate(130deg) saturate(1.5) brightness(1.35);--schleier:linear-gradient(#12061c,#5a1c0a66 30%,#5a1c0a73 70%,#12061c)}
+.glied div,.tag,.les,.ninfo,.kun form,.drei div,.drei div:nth-child(2),.drei div:nth-child(3){background:var(--glas);border:1px solid #e9bd6a73;color:var(--hell);box-shadow:0 14px 40px #0007,inset 0 0 40px #e9bd6a12;backdrop-filter:blur(7px)}
+.glied div{border-radius:130px 130px 16px 16px}.glied b,.drei b{color:#ffd98a}.glied small{color:var(--leise)}.kopf p,.klein{color:#f0dfc2}
+.leiste{background:linear-gradient(90deg,#8a2a12,#f0a23c 22%,#ffe9b0 50%,#f0a23c 78%,#5a1550)}.leiste .ab{background:#0b7f74}
+.zwoelf button{background:var(--glas);color:var(--hell);border:1px solid #e9bd6a73}.zwoelf button[aria-pressed=true]{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c;box-shadow:0 0 34px #ffc65c99}
+.punkte i.an{background:linear-gradient(#ffe3a3,#d79a3c);box-shadow:0 0 10px #ffc65c80}
+.stil button{background:#12061cb0;color:#ffe2a6;border:1px solid var(--linie)}.stil button[aria-pressed=true]{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c}
+.gt th{color:#ffd98a}.dasha .an i{box-shadow:0 0 0 2px #12061c,0 0 0 4px #ffe2a6,0 0 22px #ffc65c}.dasha i{background-image:linear-gradient(#ffffff40,#0000 45%,#0005)}
+.karte{filter:drop-shadow(0 0 30px #ffb14a40)}
+.n27 button{background:var(--glas);border:1px solid #e9bd6a59;color:var(--hell)}.n27 .jetzt{background:linear-gradient(170deg,#ff9a3c,#a63208);color:#fff}.n27 .jetzt b{color:#fff}.n27 [aria-pressed=true]{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c;box-shadow:0 0 28px #ffc65c80}.n27 [aria-pressed=true] b{color:#7a1f10}
+.neun div{grid-template-columns:120px 1fr;gap:14px}.neun i{width:120px;height:120px;border-radius:0;box-shadow:none;background:url(bild/graha.webp) calc(var(--i)*12.5%) 0/900% 100%!important;color:transparent!important;filter:drop-shadow(0 0 16px #ffd98a30)}.neun b{color:#ffe2a6}
+.fl li{background:var(--glas)!important;border:1px solid #e9bd6a73;border-left:5px solid var(--f);color:var(--hell)}.fl b{color:#ffd98a}.fl .naechst{box-shadow:0 0 0 2px #ffe2a6,0 0 40px #ffb14a99}
+.weiser{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1px solid #e9bd6a73;background:var(--glas)}.weiser i{display:block;aspect-ratio:1/1;background:url(../img/astrologen.webp) 50% 0/300% 200%}.weiser figcaption{padding:12px 16px;font-size:15px;line-height:1.45}
+footer{background:#0b0312;border-top:1px solid var(--linie);color:#f0dfc2}
+.funkel{position:absolute;inset:0;z-index:0;pointer-events:none}.hero>.in,.band>.in{position:relative;z-index:1}
+.funkel i{position:absolute;width:var(--g);height:var(--g);border-radius:50%;background:radial-gradient(circle,#fff 0 12%,#ffdc94 22%,#ffb14a55 45%,transparent 70%);animation:funkeln var(--d) ease-in-out var(--v) infinite;opacity:.1}
+.funkel.glut i{animation-name:glut}
+@keyframes funkeln{0%,100%{opacity:.08;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes glut{0%{opacity:0;transform:translate(0,40px)}20%{opacity:.95}100%{opacity:0;transform:translate(var(--x),-46vh) scale(.4)}}
+@media(max-width:760px){.hero .in{padding:24px 0 80px}.neun div{grid-template-columns:104px 1fr}.neun i{width:104px;height:104px}.weiser{max-width:340px}}
