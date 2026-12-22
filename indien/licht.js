@@ -5,7 +5,9 @@ const TITEL={held:"oben",pan:"panchang",ras:"rashifal",kun:"kundli",nak:"nakshat
 const punkt=(r,g,b)=>{const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d"),v=x.createRadialGradient(48,48,0,48,48,48);v.addColorStop(0,`rgba(255,248,225,.95)`);v.addColorStop(.12,`rgba(${r},${g},${b},.6)`);v.addColorStop(.42,`rgba(${r},${g},${b},.16)`);v.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=v;x.fillRect(0,0,96,96);return c};
 const warm=punkt(255,150,50),kalt=punkt(200,215,255),mond=punkt(255,236,190);
 const flack=(t,i)=>.62+.2*Math.sin(t*7.3+i*2.1)*Math.sin(t*2.7+i)+.18*Math.sin(t*13.1+i*5.7);
+const him=document.createElement("div");him.className="himmel";him.setAttribute("aria-hidden","true");him.innerHTML="<i></i>";document.body.prepend(him);
 const szenen=[];
+delete D.held.s;delete D.ras.s;
 for(const n in D){const d=D[n],sec=document.getElementById(TITEL[n]);if(!sec)continue;
  const b=document.createElement("div");b.className="buehne b-"+n;b.setAttribute("aria-hidden","true");
  const k=document.createElement("div");k.className="kamera";const sz=document.createElement("div");sz.className="szene";
@@ -15,10 +17,10 @@ for(const n in D){const d=D[n],sec=document.getElementById(TITEL[n]);if(!sec)con
  (d.f||[]).forEach(p=>teile.push(neu("flamme",...p)));(d.a||[]).forEach(p=>teile.push(neu("atem",...p)));(d.r||[]).forEach(p=>{for(const v of[0,2.4,4.8])neu("rauch",...p,v)});
  const S={n,d,b,img,c,sz,sicht:false,maske:null,off:null};
  const passt=()=>{const W=b.clientWidth,H=b.clientHeight,w=img.naturalWidth,q=img.naturalHeight;if(!W||!w)return;const f=Math.max(W/w,H/q),bw=w*f,bh=q*f;
-  sz.style.cssText=`width:${bw}px;height:${bh}px;left:${(W-bw)*d.pos[0]/100}px;top:${(H-bh)*d.pos[1]/100}px`;S.w=c.width=Math.min(1400,Math.round(bw));S.h=c.height=Math.round(c.width*q/w);S.off=null;
+  sz.style.cssText=`width:${bw}px;height:${bh}px;left:${(W-bw)*d.pos[0]/100}px;top:${(H-bh)*d.pos[1]/100}px`;S.w=c.width=Math.min(innerWidth<760?900:1400,Math.round(bw));S.h=c.height=Math.round(c.width*q/w);S.off=null;
   for(const e of teile){e.style.backgroundImage=`url("${img.src}")`;e.style.backgroundSize=`${bw}px ${bh}px`;e.style.backgroundPosition=`${e.offsetWidth*.5-e.offsetLeft}px ${e.offsetHeight*(e.className==="atem"?.5:.62)-e.offsetTop}px`}if(S.sicht)male(S,0)};
- img.onload=passt;const lade=()=>{if(!img.src)img.src=`bild/${n}.webp?v=19`};if(n==="held")lade();else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){lade();io.disconnect()}},{rootMargin:"900px"});io.observe(b)}new ResizeObserver(passt).observe(b);
- if(d.wasser){S.maske=new Image();S.maske.src=`bild/${n}-wasser.webp?v=19`}
+ img.onload=passt;const lade=()=>{if(!img.src)img.src=`bild/${n}.webp?v=20`};if(n==="held")lade();else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){lade();io.disconnect()}},{rootMargin:"900px"});io.observe(b)}new ResizeObserver(passt).observe(b);
+ if(d.wasser){S.maske=new Image();S.maske.src=`bild/${n}-wasser.webp?v=20`}
  new IntersectionObserver(e=>{S.sicht=e[0].isIntersecting;b.classList.toggle("pause",!S.sicht);if(S.sicht&&S.w)male(S,performance.now()/1000)},{rootMargin:"80px"}).observe(b);szenen.push(S)}
 function male(S,t){const{c,d,w,h,img}=S,x=c.getContext("2d");if(!w)return;x.globalCompositeOperation="source-over";x.globalAlpha=1;x.clearRect(0,0,w,h);
  if(S.maske&&S.maske.complete&&S.maske.naturalWidth){const y0=Math.floor(h*.565),st=Math.max(2,Math.round(h/260)),ky=img.naturalHeight/h,kx=img.naturalWidth/w;
@@ -31,4 +33,4 @@ function male(S,t){const{c,d,w,h,img}=S,x=c.getContext("2d");if(!w)return;x.glob
  (d.l||[]).forEach((p,i)=>{const f=flack(t*.8,i*3.3);g(warm,p[0],p[1],(1.1+p[2]*1.2)*w/100*(.8+.35*f),(f-.1)*1.05)});
  (d.s||[]).forEach((p,i)=>{const f=Math.max(0,Math.sin(t*(.7+i%5*.23)+i*2.4));g(kalt,p[0],p[1],(.35+p[2]*.7+f*.35)*w/100,f**2)});
  (d.mond||[]).forEach((p,i)=>g(mond,p[0],p[1],p[2]*w/100*(.9+.06*Math.sin(t*.7)),(i?.16:.26)+.1*Math.sin(t*.7+i)))}
-let zuletzt=0;(function lauf(ms){requestAnimationFrame(lauf);if(ms-zuletzt<33||ruhig||document.body.classList.contains("still")||document.hidden)return;zuletzt=ms;for(const S of szenen)if(S.sicht)male(S,ms/1000)})(0)})();
+let zuletzt=0;(function lauf(ms){requestAnimationFrame(lauf);if(ms-zuletzt<(innerWidth<760?48:33)||ruhig||document.body.classList.contains("still")||document.hidden)return;zuletzt=ms;for(const S of szenen)if(S.sicht)male(S,ms/1000)})(0)})();
