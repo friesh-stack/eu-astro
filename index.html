@@ -189,6 +189,65 @@
 .funkel{animation:funkeln 3s ease-in-out infinite alternate}@keyframes funkeln{0%,12%{opacity:.22}100%{opacity:1}}
 body:has(.motion-paused) :is(.stern-dreh,.rad-dreh,.funkel),.motion-paused :is(.stern-dreh,.rad-dreh,.funkel){animation-play-state:paused}</style>
 <style data-source="sprache.css">.sprachen{position:relative;margin-left:auto}.sprachen summary{list-style:none;cursor:pointer;padding:9px 10px;border-radius:8px;font-size:.88rem;font-weight:700;color:#f0ca8c;white-space:nowrap}.sprachen summary::-webkit-details-marker{display:none}.sprachen div{position:absolute;right:0;top:calc(100% + 6px);background:#17243e;border:1px solid #ffffff2e;border-radius:10px;padding:6px;min-width:140px;z-index:60;box-shadow:0 12px 30px #0008}.sprachen a{display:block;padding:10px 12px;border-radius:7px;color:#e6ebf5}.sprachen a[aria-current]{background:#e5ba78;color:#1b2840;font-weight:700}.beratung{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 30px}.beratung figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10}.beratung img{width:100%;height:100%;object-fit:cover;display:block}.beratung figcaption{position:absolute;right:10px;bottom:10px;background:#101a31d9;color:#fff;font-size:.75rem;padding:4px 9px;border-radius:6px}.beratung-text{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}.beratung-text h3,.beratung-text p{margin:0}.beratung-text p{flex:1 1 320px}@media(max-width:640px){.beratung{grid-template-columns:1fr}}</style>
+<style data-source="v11.css">/* Formulare und Kalender als Nachthimmel mit goldenen Sternen */
+.nacht{position:relative;isolation:isolate;overflow:hidden;color:#eef1f8;border:1px solid #d9b26f66;background:radial-gradient(ellipse at 85% 0,#4b3a86 0,transparent 55%),radial-gradient(ellipse at 0 100%,#1f4f7d 0,transparent 55%),#111b38;box-shadow:0 14px 40px #111b3838}
+.nacht>*{position:relative;z-index:1}
+.nacht>.goldsterne{position:absolute;inset:0;z-index:0;pointer-events:none}
+.goldsterne i{position:absolute;width:var(--g);height:var(--g);margin:calc(var(--g)/-2);background:#ffd98c;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:goldblink var(--d) ease-in-out var(--v) infinite;opacity:.15}
+.goldsterne b{position:absolute;width:var(--g);height:var(--g);border-radius:50%;background:#ffe7b5;box-shadow:0 0 6px 1px #ffcf7a;animation:goldblink var(--d) ease-in-out var(--v) infinite;opacity:.2}
+@keyframes goldblink{0%,100%{opacity:.12;transform:scale(.45) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.goldsterne u{position:absolute;left:var(--x);top:var(--y);width:var(--g);height:var(--g);background:#ffe1a0;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:goldregen 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes goldregen{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(1.2)}}
+.motion-paused .goldsterne *,.motion-paused .tierring,.motion-paused .tierring-sonne{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.goldsterne i,.goldsterne b{opacity:.7}}
+.nacht h3{color:#fbe6bd;font:500 1.6rem/1.2 var(--serif)}
+.nacht label,.nacht .muted,.nacht>small,.nacht p,.nacht.result p{color:#ccd5e8}
+.nacht label{color:#f1dcb4}
+.nacht input:not([type=checkbox]):not([type=range]),.nacht select{background:#0b1430cc;color:#fff;border-color:#d9b26f80;color-scheme:dark;transition:border-color .2s,box-shadow .2s}
+.nacht select option{background:#111b38;color:#fff}
+.nacht input::placeholder{color:#a4b0cb}
+.nacht input:not([type=checkbox]):focus,.nacht select:focus{border-color:#ffd98c;box-shadow:0 0 0 3px #ffd98c33,0 0 22px #ffd98c55}
+.nacht .text-btn{color:#ffd98c}
+.nacht .eyebrow{color:#ecc585}
+.nacht .btn.outline{background:#ffffff0f;color:#fbe6bd;border-color:#d9b26f80}.nacht .btn.outline:hover{background:#ffffff1f}
+.nacht .tag-row span{color:#fbe6bd;border-color:#d9b26f80;background:#0b143080}
+.nacht .segmented{background:#0b1430b0}.nacht .segmented button{color:#ccd5e8}.nacht .segmented button.active{background:#e5ba78;color:#1b2840}
+.nacht .mini-tag{background:#0b143080;color:#fbe6bd;border-color:#d9b26f80}
+.nacht .reading,.nacht .big3 div,.nacht .prompt-box{background:#0b1430a8;color:#eef1f8}
+.nacht .big3 b{color:#ffd98c}.nacht .big3 small{color:#b5c0d8}.nacht .planets li{border-color:#ffffff24}
+.nacht .result-sign>span{background:#0b1430;color:#ffd98c;box-shadow:0 0 24px #ffd98c59}
+.nacht .match-visual,.nacht .match-symbols{color:#ffd98c}
+/* Drehender Tierkreis im leeren Feld */
+.empty-wheel{width:min(260px,72vw);height:auto;aspect-ratio:1;border:0;background:none;box-shadow:none}
+.empty-wheel svg{width:100%;height:100%;overflow:visible}
+.tierring{transform-origin:0 0;animation:tierdreh 70s linear infinite}
+.tierring g{animation:tierdreh 70s linear infinite reverse}
+.tierring-sonne{animation:tierpuls 4s ease-in-out infinite;transform-origin:0 0}
+@keyframes tierdreh{to{rotate:360deg}}
+@keyframes tierpuls{50%{transform:scale(1.13)}}
+/* Kalender */
+.calendar-detail.nacht{background:radial-gradient(ellipse at 90% 0,#4b3a86 0,transparent 55%),radial-gradient(ellipse at 0 70%,#1f4f7d 0,transparent 60%),#0f1833}
+.nacht .calendar-datebar h3{font-size:1.9rem;text-shadow:0 0 24px #ffd98c66}
+.nacht .calendar-datebar button{background:#0b1430;color:#ffd98c;border-color:#d9b26f80}
+.nacht .weekdays{color:#ecc585}
+.nacht .calendar-days button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1;background:#0b143099;border-color:#ffffff1c;color:#eef1f8;border-radius:12px;transition:translate .2s,background .2s,box-shadow .2s;animation:tagauf .45s ease-out calc(var(--n)*14ms) backwards}
+@keyframes tagauf{from{opacity:0;transform:scale(.6)}}
+.calendar-days button svg{width:22px;height:22px;display:block;overflow:visible}
+.nacht .calendar-days button:hover{background:#2a3768;translate:0 -3px;box-shadow:0 6px 18px #0008}
+.nacht .calendar-days button.today{border-color:#ffd98c}
+.nacht .calendar-days button.voll{box-shadow:0 0 20px #dfe8ff80;border-color:#dfe8ff}
+.nacht .calendar-days button.neu{border-color:#9f8be0}
+.nacht .calendar-days button.phase-day:after{display:none}
+.nacht .calendar-days button[aria-pressed=true]{background:linear-gradient(160deg,#ffe0a1,#d8a04b);color:#1b2342;border-color:#ffe9bf;box-shadow:0 0 26px #ffcf7a99}
+.nacht .jump-label{color:#ccd5e8}
+.nacht .cosmic-reading{background:#0b1430b8;border-color:#d9b26f59}
+.nacht .cal-info-date,.nacht .calendar-impulse strong{color:#ffd98c}
+.nacht .moon-reading span,.nacht .position-grid small{color:#b5c0d8}
+.nacht .position-grid div{background:#ffffff0f;border-color:#ffffff24}.nacht .position-grid strong{color:#fff}
+.nacht .calendar-impulse{border-color:#ffffff2b}.nacht .calendar-impulse p{color:#dbe2f0}
+.nacht .moon-mini{width:62px;height:62px;box-shadow:0 0 26px #cfdcff80}
+@media(max-width:640px){.nacht .calendar-days button{height:52px;border-radius:9px}.calendar-days button svg{width:19px;height:19px}}
+</style>
 <style data-source="embedded-images">
 :root {
   --asset-adams:url("img/adams.webp");
@@ -732,13 +791,14 @@ function drawCalendar(){
  for(let i=0;i<12;i++){const a=i*TAU/12-Math.PI/2;let [x,y]=point(a,118);label(c,signs[i].sym+"\uFE0E",x,y,19,i===signIndex(solar)?"#f8d49c":"#a6b5d4","center","Georgia");if(i===signIndex(solar)){circle(c,x,y,12,"#e6b96f90",.9);}}
 
 }
+function mondBild(f){const w=f<=.5,g=w?f:1-f,c=Math.cos(TAU*g),x=(Math.abs(c)*10).toFixed(2);return `<svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" fill="#27325c" stroke="#8793bd" stroke-width=".7"/><path d="M0-10A10 10 0 0 1 0 10A${x} 10 0 0 ${c>0?0:1} 0-10Z" fill="#fff0cb"${w?"":` transform="scale(-1 1)"`}/></svg>`}
 function syncGrid(){
  const y=selected.getUTCFullYear(),m=selected.getUTCMonth(),month=y+"-"+m,day=selected.getUTCDate(),n=countDays(selected);
  if(lastGridMonth!==month){
   lastGridMonth=month;$("calendarDays").replaceChildren();
   let start=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
   for(let i=0;i<start;i++){const e=document.createElement("span");e.className="blank";e.setAttribute("aria-hidden","true");$("calendarDays").append(e)}
-  for(let i=1;i<=n;i++){const d=new Date(Date.UTC(y,m,i,12));const b=document.createElement("button");b.type="button";b.dataset.day=i;b.textContent=i;b.setAttribute("aria-label",fmtDate(iso(d)));if(iso(d)===todayISO())b.classList.add("today");let p=lunar(d);if(p.age<.65||p.age>LUNATION-.65||Math.abs(p.f-.5)<.025)b.classList.add("phase-day");b.onclick=()=>{stopPlay();setDate(iso(d))};$("calendarDays").append(b)}
+  for(let i=1;i<=n;i++){const d=new Date(Date.UTC(y,m,i,12));const b=document.createElement("button");b.type="button";b.dataset.day=i;b.setAttribute("aria-label",fmtDate(iso(d)));if(iso(d)===todayISO())b.classList.add("today");let p=lunar(d);b.style.setProperty("--n",i);b.innerHTML="<span>"+i+"</span>"+mondBild(p.f);const near=x=>{const a=v=>Math.abs(((v-x+1.5)%1)-.5),q=k=>lunar(new Date(Date.UTC(y,m,i+k,12))).f;return a(p.f)<=a(q(-1))&&a(p.f)<a(q(1))&&a(p.f)<.03};if(near(.5))b.classList.add("voll");if(near(0))b.classList.add("neu");if(p.age<.65||p.age>LUNATION-.65||Math.abs(p.f-.5)<.025)b.classList.add("phase-day");b.onclick=()=>{stopPlay();setDate(iso(d))};$("calendarDays").append(b)}
  }
  for(const b of $("calendarDays").querySelectorAll("button"))b.setAttribute("aria-pressed",String(Number(b.dataset.day)===day));
  $("calendarMonth").textContent=selected.toLocaleDateString("de-DE",{month:"long",year:"numeric",timeZone:"UTC"});
@@ -1112,6 +1172,29 @@ signs.forEach(s=>$("talkSign").add(new Option(s.name)));
 $("talkForm").onsubmit=e=>{e.preventDefault();const n=$("talkName").value.trim(),x=$("talkText").value.trim();if(!n||!x)return;posts.unshift({n,x,z:$("talkSign").value,t:Date.now()});keep();showPosts();$("talkText").value=""};
 $("talkList").onclick=e=>{const b=e.target.closest("button");if(b){posts.splice(+b.dataset.i,1);keep();showPosts()}};showPosts();
 skyNow();setInterval(skyNow,6e5);
+})();
+</script>
+<script>(()=>{
+ // Goldene Sterne auf Formularen und Kalender
+ const felder=["profileForm","resultPanel","numberForm","matchForm","matchResult"].map(i=>document.getElementById(i)).concat(document.querySelector(".calendar-detail")).filter(Boolean);
+ let s=7;const z=()=>(s=(s*16807)%2147483647)/2147483647;
+ const himmel=f=>{const h=document.createElement("div");h.className="goldsterne";h.setAttribute("aria-hidden","true");
+  for(let i=0;i<34;i++){const gross=i<11,e=document.createElement(gross?"i":"b"),rand=z()<.6;
+   let x=z()*100,y=z()*100;if(gross){if(rand)x=z()<.5?1+z()*3:96+z()*3;else y=z()<.5?1+z()*3:96+z()*3}
+   e.style.cssText=`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--g:${gross?(12+z()*15).toFixed(0):(1.5+z()*2).toFixed(1)}px;--d:${(2.4+z()*4).toFixed(1)}s;--v:-${(z()*6).toFixed(1)}s`;h.append(e)}
+  return h};
+ felder.forEach(f=>{f.classList.add("nacht");const h=himmel(f);f.prepend(h);new MutationObserver(()=>{if(h.parentNode!==f)f.prepend(h)}).observe(f,{childList:true});f.regen=()=>{
+   if(document.body.classList.contains("motion-paused"))return;
+   for(let i=0;i<26;i++){const u=document.createElement("u"),a=Math.random()*6.283,r=90+Math.random()*230;u.style.cssText=`--x:50%;--y:45%;--g:${10+Math.random()*18}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;h.append(u);setTimeout(()=>u.remove(),1600)}}});
+ const regen=(k,z)=>{const a=document.getElementById(k),b=document.getElementById(z);a&&b&&a.addEventListener("submit",()=>b.regen())};
+ regen("profileForm","resultPanel");regen("matchForm","matchResult");regen("numberForm","numberForm");
+ const demo=document.getElementById("demoProfile");demo&&demo.addEventListener("click",()=>document.getElementById("resultPanel").regen());
+ // Drehender Tierkreis
+ const w=document.querySelector(".empty-wheel");
+ if(w){let g="";for(let i=0;i<12;i++){const a=i*Math.PI/6-Math.PI/2,b=a+Math.PI/12,p=(r,q)=>(Math.cos(q)*r).toFixed(1)+" "+(Math.sin(q)*r).toFixed(1);
+   g+=`<path d="M${p(68,b)}L${p(118,b)}" stroke="#d9b26f" stroke-opacity=".5"/><g transform="translate(${p(93,a)})"><text y="8" text-anchor="middle" font-size="24" fill="#ffd98c" font-family="Segoe UI Symbol,Noto Sans Symbols,Noto Sans Symbols 2,sans-serif">${String.fromCodePoint(0x2648+i)}\uFE0E</text></g>`}
+  let st="";for(let i=0;i<16;i++)st+=`<path d="M0-${i%2?42:52}L3-28L-3-28Z" transform="rotate(${i*22.5})" fill="#ffd98c" fill-opacity="${i%2?.55:.95}"/>`;
+  w.innerHTML=`<svg viewBox="-125 -125 250 250"><circle r="119" fill="#0b1430" fill-opacity=".6" stroke="#ffd98c" stroke-width="1.5"/><circle r="68" fill="none" stroke="#d9b26f" stroke-opacity=".6"/><g class="tierring">${g}</g><g class="tierring-sonne">${st}<circle r="25" fill="#ffd98c"/><circle r="25" fill="none" stroke="#fff3d6" stroke-width="2"/></g></svg>`}
 })();
 </script>
 </body></html>
