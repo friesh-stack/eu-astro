@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eu-astro.com/sitemap.xml
