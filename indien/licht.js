@@ -7,18 +7,18 @@ const warm=punkt(255,150,50),kalt=punkt(200,215,255),mond=punkt(255,236,190);
 const flack=(t,i)=>.62+.2*Math.sin(t*7.3+i*2.1)*Math.sin(t*2.7+i)+.18*Math.sin(t*13.1+i*5.7);
 const szenen=[];
 for(const n in D){const d=D[n],sec=document.getElementById(TITEL[n]);if(!sec)continue;
- const b=document.createElement("div");b.className="buehne "+n;b.setAttribute("aria-hidden","true");
+ const b=document.createElement("div");b.className="buehne b-"+n;b.setAttribute("aria-hidden","true");
  const k=document.createElement("div");k.className="kamera";const sz=document.createElement("div");sz.className="szene";
- const img=new Image();img.alt="";img.decoding="async";if(n!=="held")img.loading="lazy";const c=document.createElement("canvas");sz.append(img,c);k.append(sz);b.append(k);
+ const img=new Image();img.alt="";img.decoding="async";const c=document.createElement("canvas");sz.append(img,c);k.append(sz);b.append(k);
  const h=document.createElement("small");h.className="ki";h.textContent="AI";b.append(h);sec.prepend(b);sec.classList.add("mitfoto");
  const teile=[];let z=0;const neu=(art,x,y,w,hh,del)=>{const e=document.createElement("i");e.className=art;e.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${hh}%;--d:${(.85+(z*.37)%.7).toFixed(2)}s;--v:-${((del??z*1.7)%7).toFixed(1)}s`;z++;sz.append(e);return e};
  (d.f||[]).forEach(p=>teile.push(neu("flamme",...p)));(d.a||[]).forEach(p=>teile.push(neu("atem",...p)));(d.r||[]).forEach(p=>{for(const v of[0,2.4,4.8])neu("rauch",...p,v)});
  const S={n,d,b,img,c,sz,sicht:false,maske:null,off:null};
  const passt=()=>{const W=b.clientWidth,H=b.clientHeight,w=img.naturalWidth,q=img.naturalHeight;if(!W||!w)return;const f=Math.max(W/w,H/q),bw=w*f,bh=q*f;
   sz.style.cssText=`width:${bw}px;height:${bh}px;left:${(W-bw)*d.pos[0]/100}px;top:${(H-bh)*d.pos[1]/100}px`;S.w=c.width=Math.min(1400,Math.round(bw));S.h=c.height=Math.round(c.width*q/w);S.off=null;
-  for(const e of teile){e.style.backgroundImage=`url("${img.src}")`;e.style.backgroundSize=`${bw}px ${bh}px`;e.style.backgroundPosition=`${-e.offsetLeft}px ${-e.offsetTop}px`}if(S.sicht)male(S,0)};
- img.onload=passt;img.src=`bild/${n}.webp?v=16`;new ResizeObserver(passt).observe(b);
- if(d.wasser){S.maske=new Image();S.maske.src=`bild/${n}-wasser.webp?v=16`}
+  for(const e of teile){e.style.backgroundImage=`url("${img.src}")`;e.style.backgroundSize=`${bw}px ${bh}px`;e.style.backgroundPosition=`${e.offsetWidth*.5-e.offsetLeft}px ${e.offsetHeight*(e.className==="atem"?.5:.62)-e.offsetTop}px`}if(S.sicht)male(S,0)};
+ img.onload=passt;const lade=()=>{if(!img.src)img.src=`bild/${n}.webp?v=19`};if(n==="held")lade();else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){lade();io.disconnect()}},{rootMargin:"900px"});io.observe(b)}new ResizeObserver(passt).observe(b);
+ if(d.wasser){S.maske=new Image();S.maske.src=`bild/${n}-wasser.webp?v=19`}
  new IntersectionObserver(e=>{S.sicht=e[0].isIntersecting;b.classList.toggle("pause",!S.sicht);if(S.sicht&&S.w)male(S,performance.now()/1000)},{rootMargin:"80px"}).observe(b);szenen.push(S)}
 function male(S,t){const{c,d,w,h,img}=S,x=c.getContext("2d");if(!w)return;x.globalCompositeOperation="source-over";x.globalAlpha=1;x.clearRect(0,0,w,h);
  if(S.maske&&S.maske.complete&&S.maske.naturalWidth){const y0=Math.floor(h*.565),st=Math.max(2,Math.round(h/260)),ky=img.naturalHeight/h,kx=img.naturalWidth/w;

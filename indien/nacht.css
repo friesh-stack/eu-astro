@@ -29,7 +29,7 @@ select,input{background:#12061cd9;color:#fff;border:1px solid #e9bd6a80}select o
 .gt th{color:#ffd98a}.dasha .an i{box-shadow:0 0 0 2px #12061c,0 0 0 4px #ffe2a6,0 0 22px #ffc65c}.dasha i{background-image:linear-gradient(#ffffff40,#0000 45%,#0005)}
 .karte{filter:drop-shadow(0 0 30px #ffb14a40)}
 .n27 button{background:var(--glas);border:1px solid #e9bd6a59;color:var(--hell)}.n27 .jetzt{background:linear-gradient(170deg,#ff9a3c,#a63208);color:#fff}.n27 .jetzt b{color:#fff}.n27 [aria-pressed=true]{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c;box-shadow:0 0 28px #ffc65c80}.n27 [aria-pressed=true] b{color:#7a1f10}
-.neun div{grid-template-columns:120px 1fr;gap:14px}.neun i{width:120px;height:120px;border-radius:0;box-shadow:none;background:url(bild/graha.webp?v=16) calc(var(--i)*12.5%) 0/900% 100%!important;color:transparent!important;filter:drop-shadow(0 0 16px #ffd98a30)}.neun b{color:#ffe2a6}
+.neun div{grid-template-columns:120px 1fr;gap:14px}.neun i{width:120px;height:120px;border-radius:0;box-shadow:none;background:url(bild/graha.webp?v=19) calc(var(--i)*12.5%) 0/900% 100%!important;color:transparent!important;filter:drop-shadow(0 0 16px #ffd98a30)}.neun b{color:#ffe2a6}
 .fl li{background:var(--glas)!important;border:1px solid #e9bd6a73;border-left:5px solid var(--f);color:var(--hell)}.fl b{color:#ffd98a}.fl .naechst{box-shadow:0 0 0 2px #ffe2a6,0 0 40px #ffb14a99}
 .weiser{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1px solid #e9bd6a73;background:var(--glas)}.weiser i{display:block;aspect-ratio:1/1;background:url(../img/astrologen.webp) 50% 0/300% 200%}.weiser figcaption{padding:12px 16px;font-size:15px;line-height:1.45}
 footer{background:#0b0312;border-top:1px solid var(--linie);color:#f0dfc2}
@@ -51,15 +51,25 @@ footer{background:#0b0312;border-top:1px solid var(--linie);color:#f0dfc2}
 @media(max-width:760px){#rad{max-width:none;width:calc(100% + 20px);margin-inline:-10px}}
 /* Fotobühnen */
 .buehne{position:absolute;left:0;right:0;top:0;height:min(78vh,54vw);min-height:460px;overflow:hidden;z-index:-1;-webkit-mask:linear-gradient(#0000,#000 9%,#000 58%,#0000 98%);mask:linear-gradient(#0000,#000 9%,#000 58%,#0000 98%)}
-.buehne.held{height:100%;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
+.buehne.b-held{height:100%;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
 .kamera{position:absolute;inset:0;animation:kamera 34s ease-in-out infinite alternate}@keyframes kamera{from{transform:scale(1.005)}to{transform:scale(1.055)}}
 .szene{position:absolute}.szene img,.szene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .szene i{position:absolute}.szene .flamme{translate:-50% -62%;transform-origin:50% 84%;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 45%,#0000 98%);mask:radial-gradient(ellipse 50% 50%,#000 45%,#0000 98%);animation:zuengeln var(--d) ease-in-out var(--v) infinite}
 @keyframes zuengeln{0%,100%{transform:scale(1.04,1.02) skewX(0)}15%{transform:scale(.96,1.14) skewX(3deg)}30%{transform:scale(1.08,1) skewX(-4deg)}48%{transform:scale(.98,1.2) skewX(2deg)}63%{transform:scale(1.06,1.06) skewX(5deg)}82%{transform:scale(1,1.12) skewX(-3deg)}}
 .szene .atem{translate:-50% -50%;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 35%,#0000 96%);mask:radial-gradient(ellipse 50% 50%,#000 35%,#0000 96%);transform-origin:50% 90%;animation:atem 3.8s ease-in-out infinite}@keyframes atem{50%{transform:scale(1.006,1.026)}}
 .szene .rauch{translate:-50% -100%;transform-origin:50% 100%;background:radial-gradient(ellipse 30% 50% at 50% 60%,#e4e9f74d,#0000);filter:blur(7px);mix-blend-mode:screen;animation:rauch 7.2s ease-out var(--v) infinite}@keyframes rauch{0%{opacity:0;transform:translateY(20%) scale(.35,.5)}25%{opacity:.8}100%{opacity:0;transform:translate(45%,-25%) scale(2,1.2) rotate(9deg)}}
-.buehne.pause *{animation-play-state:paused}.ki{position:absolute;right:10px;top:12%;font-size:10px;line-height:1;color:#ffffff99;text-shadow:0 0 3px #000}.held .ki{top:auto;bottom:18%}
+.buehne.pause *{animation-play-state:paused}.ki{position:absolute;right:10px;top:12%;font-size:10px;line-height:1;color:#ffffff99;text-shadow:0 0 3px #000}.b-held .ki{top:auto;bottom:18%}
 .band.mitfoto{padding-top:min(48vh,34vw);background:var(--nacht)}.band.mitfoto .kopf{text-shadow:0 2px 14px #000,0 0 30px #000}
-.hero::before,.mitfoto::before{z-index:-3}.hero::after{background:linear-gradient(90deg,#12061cc4,#12061c5c 42%,#0000 70%),linear-gradient(#12061c99,#0000 18%,#0000 76%,#12061c)}.mitfoto.band::after{z-index:-2}
+.hero::before,.mitfoto::before{z-index:-3}.hero::after{background:linear-gradient(90deg,#12061c99,#12061c4d 38%,#0000 60%),linear-gradient(#12061c80,#0000 14%,#0000 84%,#12061c)}.mitfoto.band::after{z-index:-2}
 .hero{min-height:min(980px,calc(100vh - 60px));display:flex;align-items:center}.hero .in{margin:auto;padding-bottom:70px}
 @media(max-width:760px){.buehne{height:118vw;min-height:0}.band.mitfoto{padding-top:86vw}.hero{min-height:0}.hero .in{padding:20px 0 74px}.hero::after{background:linear-gradient(#12061c80,#12061c33 40%,#12061cb8 62%,#12061c94 88%,#12061c)}}
+/* Sandsteintore */
+.glied{gap:18px 14px;align-items:end}.glied div{aspect-ratio:2/3;background:url(bild/tor0.webp?v=19) 50% 100%/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:0 17.5% 10%;display:flex;flex-direction:column;justify-content:center;padding-top:42%;filter:drop-shadow(0 18px 26px #000b);transition:transform .35s}
+.glied div:hover{transform:translateY(-6px)}.glied div:nth-child(2){background-image:url(bild/tor1.webp?v=19)}.glied div:nth-child(3){background-image:url(bild/tor2.webp?v=19)}.glied div:nth-child(4){background-image:url(bild/tor3.webp?v=19)}.glied div:nth-child(5){background-image:url(bild/tor4.webp?v=19)}
+.glied b{font-size:22px;text-shadow:0 0 18px #ff9a3c99}.glied small{font-size:14px;line-height:1.3}.glied p{font-size:14px;line-height:1.35;color:#fff1d2}
+.glied div::after{content:'';position:absolute;left:24%;right:24%;bottom:7%;height:26%;background:radial-gradient(ellipse 50% 60% at 50% 100%,#ff9a3c73,#0000);mix-blend-mode:screen;animation:glimm 2.3s ease-in-out infinite alternate;pointer-events:none}.glied div:nth-child(2n)::after{animation-duration:3.1s}@keyframes glimm{0%{opacity:.35}40%{opacity:.9}60%{opacity:.55}100%{opacity:1}}
+@media(max-width:900px){.glied div:last-child{width:calc(50% - 7px);justify-self:center}}@media(max-width:480px){.glied b{font-size:18px}.glied small,.glied p{font-size:13px}.glied div{padding-inline:16%}}
+/* Festkarten mit Foto */
+.fl li{padding:0 18px 18px;overflow:hidden;border-left-width:1px!important;border-bottom:4px solid var(--f)!important}.fbild{margin:0 -18px 14px;aspect-ratio:16/10;overflow:hidden;position:relative}.fbild img{width:100%;height:100%;object-fit:cover;display:block;animation:kamera2 22s ease-in-out infinite alternate}.fl li:nth-child(2n) img{animation-delay:-11s}@keyframes kamera2{to{transform:scale(1.13) translate(-1.5%,1.5%)}}
+.fbild::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,#ffb14a4d,#0000 60%),linear-gradient(#0000 55%,#160822);animation:glimm 3.4s ease-in-out infinite alternate}
+.szene .flamme{mix-blend-mode:lighten}

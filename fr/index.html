@@ -271,6 +271,7 @@ body:has(.motion-paused) :is(.stern-dreh,.rad-dreh,.funkel),.motion-paused :is(.
 @keyframes atem{50%{transform:scale(1.006,1.026)}}
 .motion-paused .kamera,.motion-paused .szene *,.motion-paused .szene *::before{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.szene .flamme,.szene .atem,.szene .stern,.szene .rauch{display:none}.szene *::before{animation:none!important}}
+.szene .flamme{mix-blend-mode:lighten}
 </style>
 <style data-source="embedded-images">
 :root {
