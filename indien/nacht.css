@@ -29,7 +29,7 @@ select,input{background:#12061cd9;color:#fff;border:1px solid #e9bd6a80}select o
 .gt th{color:#ffd98a}.dasha .an i{box-shadow:0 0 0 2px #12061c,0 0 0 4px #ffe2a6,0 0 22px #ffc65c}.dasha i{background-image:linear-gradient(#ffffff40,#0000 45%,#0005)}
 .karte{filter:drop-shadow(0 0 30px #ffb14a40)}
 .n27 button{background:var(--glas);border:1px solid #e9bd6a59;color:var(--hell)}.n27 .jetzt{background:linear-gradient(170deg,#ff9a3c,#a63208);color:#fff}.n27 .jetzt b{color:#fff}.n27 [aria-pressed=true]{background:linear-gradient(170deg,#ffe3a3,#d79a3c);color:#2a0d1c;box-shadow:0 0 28px #ffc65c80}.n27 [aria-pressed=true] b{color:#7a1f10}
-.neun div{grid-template-columns:120px 1fr;gap:14px}.neun i{width:120px;height:120px;border-radius:0;box-shadow:none;background:url(bild/graha.webp) calc(var(--i)*12.5%) 0/900% 100%!important;color:transparent!important;filter:drop-shadow(0 0 16px #ffd98a30)}.neun b{color:#ffe2a6}
+.neun div{grid-template-columns:120px 1fr;gap:14px}.neun i{width:120px;height:120px;border-radius:0;box-shadow:none;background:url(bild/graha.webp?v=15) calc(var(--i)*12.5%) 0/900% 100%!important;color:transparent!important;filter:drop-shadow(0 0 16px #ffd98a30)}.neun b{color:#ffe2a6}
 .fl li{background:var(--glas)!important;border:1px solid #e9bd6a73;border-left:5px solid var(--f);color:var(--hell)}.fl b{color:#ffd98a}.fl .naechst{box-shadow:0 0 0 2px #ffe2a6,0 0 40px #ffb14a99}
 .weiser{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1px solid #e9bd6a73;background:var(--glas)}.weiser i{display:block;aspect-ratio:1/1;background:url(../img/astrologen.webp) 50% 0/300% 200%}.weiser figcaption{padding:12px 16px;font-size:15px;line-height:1.45}
 footer{background:#0b0312;border-top:1px solid var(--linie);color:#f0dfc2}
