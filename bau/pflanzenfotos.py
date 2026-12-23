@@ -4,7 +4,16 @@ import html,io,json,os,re,sys,time,urllib.parse,urllib.request
 from PIL import Image,ImageOps
 API="https://commons.wikimedia.org/w/api.php";UA="eu-astro-garten/1.0 (https://github.com/friesh-stack)"
 OK=re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+)",re.I)
-P=dict(tomate="ripe tomatoes on vine plant",paprika="bell pepper fruit on plant",gurke="cucumber plant fruit growing",zucchini="zucchini plant fruit courgette",kuerbis="pumpkin field orange",bohne="green beans plant pods Phaseolus vulgaris",erbse="pea pods plant Pisum sativum",mais="sweet corn cob maize ear",aubergine="eggplant fruit on plant aubergine",melone="cantaloupe melon Cucumis melo fruit",erdbeere="strawberries ripe on plant",apfel="apples on tree ripe Malus domestica",himbeere="raspberries on bush Rubus idaeus",salat="lettuce heads garden Lactuca sativa",spinat="spinach leaves Spinacia oleracea",weisskohl="cabbage head field Brassica oleracea",gruenkohl="kale leaves garden curly",lauch="leek plants field Allium porrum",petersilie="parsley Petroselinum crispum leaves",basilikum="basil leaves Ocimum basilicum",mangold="Swiss chard rainbow stems",moehre="carrots bunch Daucus carota",radieschen="radishes bunch red",rotebete="beetroot beets Beta vulgaris",kartoffel="potatoes tubers harvest",zwiebel="onions Allium cepa bulbs",knoblauch="garlic bulbs Allium sativum",pastinake="parsnip roots Pastinaca sativa",brokkoli="broccoli head plant",blumenkohl="cauliflower head",sonnenblume="sunflower Helianthus annuus",ringelblume="Calendula officinalis flower",kapuziner="nasturtium Tropaeolum majus flower",rose="garden rose bloom",tulpe="tulips garden bloom",dahlie="Dahlia flower",lavendel="lavender flowers Lavandula angustifolia",okra="okra pods plant Abelmoschus esculentus",suesskartoffel="sweet potato tubers Ipomoea batatas",kresse="garden cress Lepidium sativum sprouts",feldsalat="Valerianella locusta corn salad")
+P=dict(tomate="tomatoes plant",paprika="bell pepper plant",gurke="cucumber plant",zucchini="zucchini plant",kuerbis="pumpkins",bohne="green beans",erbse="pea pods",mais="corn cob",aubergine="eggplant fruit",melone="cantaloupe",erdbeere="strawberries",apfel="apples tree",himbeere="raspberries",salat="lettuce garden",spinat="Spinacia oleracea",weisskohl="white cabbage field",gruenkohl="curly kale",lauch="leek field",petersilie="Petroselinum crispum",basilikum="Ocimum basilicum",mangold="Swiss chard",moehre="carrots bunch",radieschen="radishes",rotebete="beetroot",kartoffel="potatoes harvest",zwiebel="onions",knoblauch="garlic bulbs",pastinake="parsnips",brokkoli="broccoli",blumenkohl="cauliflower",sonnenblume="Helianthus annuus",ringelblume="Calendula officinalis",kapuziner="Tropaeolum majus",rose="rose garden flower",tulpe="tulips red",dahlie="Dahlia flower",lavendel="lavender field",okra="okra pods",suesskartoffel="sweet potatoes",kresse="Lepidium sativum",feldsalat="Valerianella locusta")
+W=dict(tomate="Tomato",paprika="Bell pepper",gurke="Cucumber",zucchini="Zucchini",kuerbis="Pumpkin",bohne="Green bean",erbse="Pea",mais="Maize",aubergine="Eggplant",melone="Cantaloupe",erdbeere="Strawberry",apfel="Apple",himbeere="Raspberry",salat="Lettuce",spinat="Spinach",weisskohl="Cabbage",gruenkohl="Kale",lauch="Leek",petersilie="Parsley",basilikum="Basil",mangold="Chard",moehre="Carrot",radieschen="Radish",rotebete="Beetroot",kartoffel="Potato",zwiebel="Onion",knoblauch="Garlic",pastinake="Parsnip",brokkoli="Broccoli",blumenkohl="Cauliflower",okra="Okra",suesskartoffel="Sweet potato",kresse="Garden cress",feldsalat="Valerianella locusta",ringelblume="Calendula officinalis",kapuziner="Tropaeolum majus",dahlie="Dahlia",sonnenblume="Helianthus annuus")
+def leit(t):
+    n=[]
+    for sp in ("en","de"):
+        try:
+            p=json.loads(hole(f"https://{sp}.wikipedia.org/w/api.php?"+urllib.parse.urlencode(dict(action="query",format="json",prop="pageimages",piprop="name",redirects=1,titles=t))))["query"]["pages"]
+            n+=["File:"+x["pageimage"] for x in p.values() if "pageimage" in x]
+        except Exception as e:print(t,e)
+    return n
 def hole(u):
     for i in range(4):
         try:
@@ -21,11 +30,15 @@ if sys.argv[1]=="wahl":
     os.makedirs("wahl",exist_ok=True);A={}
     for k,b in P.items():
         L=[]
+        for n in dict.fromkeys(leit(W[k]) if k in W else []):
+            for s in frage(titles=n):
+                i=info(s)
+                if i:L.append(i)
         for zus in (' incategory:"Quality images"',""):
             try:
                 for s in sorted(frage(generator="search",gsrnamespace=6,gsrsearch=b+" filetype:bitmap"+zus,gsrlimit=20),key=lambda s:s.get("index",99)):
                     i=info(s)
-                    if i and i["titel"] not in [x["titel"] for x in L] and len(L)<(3 if zus else 6):L.append(i)
+                    if i and i["titel"] not in [x["titel"] for x in L] and len(L)<(5 if zus else 6):L.append(i)
             except Exception as e:print(k,e)
             time.sleep(.4)
         A[k]=L;Z=Image.new("RGB",(6*200,150))
