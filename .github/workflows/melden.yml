@@ -1,0 +1,19 @@
+name: Suchmaschinen informieren (IndexNow)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["**.html"]
+  schedule:
+    - cron: "23 6 * * 1"
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 60
+          K=7c1f4be2a90d4e6f8b35d1c06a72e914
+          for d in eu-astro.com usa-astro.com india-astro.com; do
+            curl -s "https://$d/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | sort -u | jq -R . | jq -s --arg h "$d" --arg k "$K" '{host:$h,key:$k,urlList:.}' > b.json
+            echo "$d $(jq '.urlList|length' b.json) Adressen -> $(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' -d @b.json https://api.indexnow.org/indexnow)"
+          done
