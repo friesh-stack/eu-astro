@@ -286,5 +286,37 @@
   "autor": "JackyM59",
   "lizenz": "CC BY-SA 4.0",
   "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "brokkoli": {
+  "titel": "File:Broccoli 3.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Broccoli_3.jpg/1280px-Broccoli_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Broccoli_3.jpg",
+  "autor": "পাপৰি বৰা",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "dahlie": {
+  "titel": "File:Dahlia 'Biedermannsdorf' 01.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Dahlia_%27Biedermannsdorf%27_01.JPG/1280px-Dahlia_%27Biedermannsdorf%27_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Dahlia_%27Biedermannsdorf%27_01.JPG",
+  "autor": "AfroBrazilian: Aleksandrs Balodis",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mangold": {
+  "titel": "File:Rainbow chard for sale at the Campbell farmers market.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Rainbow_chard_for_sale_at_the_Campbell_farmers_market.jpg/1280px-Rainbow_chard_for_sale_at_the_Campbell_farmers_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Rainbow_chard_for_sale_at_the_Campbell_farmers_market.jpg",
+  "autor": "Grendelkhan",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "rotebete": {
+  "titel": "File:Beta vulgaris, San Francisco farmers market.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Beta_vulgaris%2C_San_Francisco_farmers_market.jpg/1280px-Beta_vulgaris%2C_San_Francisco_farmers_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Beta_vulgaris,_San_Francisco_farmers_market.jpg",
+  "autor": "Frank Schulenburg",
+  "lizenz": "CC0",
+  "lizenz_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  }
 }

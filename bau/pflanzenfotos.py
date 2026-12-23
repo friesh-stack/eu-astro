@@ -4,7 +4,7 @@ import html,io,json,os,re,sys,time,urllib.parse,urllib.request
 from PIL import Image,ImageOps
 API="https://commons.wikimedia.org/w/api.php";UA="eu-astro-garten/1.0 (https://github.com/friesh-stack)"
 OK=re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+)",re.I)
-P=dict(brokkoli="broccoli",dahlie="dahlia",mangold="Swiss chard",rotebete="beetroot",spinat="spinach",mais="sweet corn")
+P=dict(spinat='incategory:"Spinacia oleracea"',spinat2='incategory:"Spinach"',spinat3='incategory:"Spinacia oleracea (leaves)"',mais2="corn on the cob raw yellow")
 W=dict(tomate="Tomato",paprika="Bell pepper",gurke="Cucumber",zucchini="Zucchini",kuerbis="Pumpkin",bohne="Green bean",erbse="Pea",mais="Maize",aubergine="Eggplant",melone="Cantaloupe",erdbeere="Strawberry",apfel="Apple",himbeere="Raspberry",salat="Lettuce",spinat="Spinach",weisskohl="Cabbage",gruenkohl="Kale",lauch="Leek",petersilie="Parsley",basilikum="Basil",mangold="Chard",moehre="Carrot",radieschen="Radish",rotebete="Beetroot",kartoffel="Potato",zwiebel="Onion",knoblauch="Garlic",pastinake="Parsnip",brokkoli="Broccoli",blumenkohl="Cauliflower",okra="Okra",suesskartoffel="Sweet potato",kresse="Garden cress",feldsalat="Valerianella locusta",ringelblume="Calendula officinalis",kapuziner="Tropaeolum majus",dahlie="Dahlia",sonnenblume="Helianthus annuus")
 def leit(t):
     n=[]
