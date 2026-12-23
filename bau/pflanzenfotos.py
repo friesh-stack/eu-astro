@@ -54,7 +54,8 @@ if sys.argv[1]=="wahl":
         Z.save(f"wahl/{k}.jpg",quality=80);print(k,len(L))
     json.dump(A,open("wahl/wahl.json","w"),ensure_ascii=False,indent=1)
 else:
-    W=json.load(open("bau/pflanzen_wahl.json"));os.makedirs("garten/bild",exist_ok=True);F={}
+    W=json.load(open("bau/pflanzen_wahl.json"));os.makedirs("garten/bild",exist_ok=True);F=json.load(open("garten/fotos.json")) if os.path.exists("garten/fotos.json") else {}
     for k,i in W.items():
+        if k in F and os.path.exists(f"garten/bild/{k}.webp") and F[k]["titel"]==i["titel"]:continue
         ImageOps.fit(bild(i["url"]),(720,540)).save(f"garten/bild/{k}.webp",quality=80);F[k]={x:i[x] for x in ("titel","seite","autor","lizenz","lizenz_url")};print(k);time.sleep(1.2)
     json.dump(F,open("garten/fotos.json","w"),ensure_ascii=False,separators=(",",":"))
