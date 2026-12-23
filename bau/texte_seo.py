@@ -71,10 +71,10 @@ it=("Astrologia indiana: Panchang di oggi e Kundli gratis","Panchang di oggi con
 ("Quando sono Holi e Diwali nel 2027?","In India Holi cade lunedì 22 marzo 2027 e Diwali venerdì 29 ottobre 2027. In alcune regioni c’è un giorno di differenza.")]))
 CHINA=dict(
 zh=("今日黄历、十二生肖与八字免费查询 | EU-ASTRO","每日黄历宜忌、农历日期、十二生肖运势、四柱八字免费排盘、五行解说，以及2027年春节、中秋等传统节日日期。",[
-("2027年是什么生肖年？","2027年是丁未羊年，从2027年2月6日春节开始。在此之前是2026丙午马年。"),
+("2027年是什么生肖年？","2027年是丁未羊年，按农历生肖划分，从2027年2月6日春节开始。在此之前为丙午马年。"),
 ("怎样知道自己的生肖？","生肖由出生年份决定。一月或二月出生的人要看生日在春节之前还是之后，春节前出生属于上一年的生肖。八字则以立春（约2月4日）为界。"),
 ("什么是四柱八字？","八字用出生的年、月、日、时排出四柱，每柱一个天干、一个地支，共八个字。命理传统据此分析五行的强弱。"),
-("黄历里的“宜”和“忌”是什么意思？","“宜”是传统上当天适合做的事，“忌”是最好避免的事。它们根据当日干支和十二建除推算，属于民俗文化，没有科学依据。"),
+("黄历里的“宜”和“忌”是什么意思？","“宜”指传统上当天适合做的事，“忌”指传统上不宜做的事。本页根据当日干支和建除十二神推算宜忌；这属于民俗文化，并无科学依据。"),
 ("2027年春节和中秋节是哪天？","春节是2027年2月6日（星期六），中秋节是2027年9月15日（星期三）。")]),
 en=("Chinese calendar today, zodiac animals and BaZi | EU-ASTRO","Chinese almanac for today with good and bad days, the twelve zodiac animals, a free Four Pillars (BaZi) chart, five elements and festivals 2027.",[
 ("What Chinese zodiac year is 2027?","2027 is the year of the Fire Goat (also called Sheep). It begins with Chinese New Year on 6 February 2027. Until then it is the year of the Fire Horse."),
