@@ -1,0 +1,18 @@
+name: Pflanzenfotos holen
+on:
+  workflow_dispatch:
+    inputs:
+      schritt: {type: choice, options: [wahl, fertig], default: wahl}
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python bau/pflanzenfotos.py ${{ inputs.schritt }}
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          if [ "${{ inputs.schritt }}" = wahl ]; then git checkout -B fotowahl; git add wahl; git commit -qm Auswahl; git push -f origin fotowahl
+          else git add garten; git commit -qm "Pflanzenfotos"; git pull --rebase; git push; fi
