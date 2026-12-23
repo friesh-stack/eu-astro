@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INDIA-ASTRO Jyotish: Panchang, Rashifal, Kundli</title>
+<meta name="description" content="आज का पंचांग, चंद्र राशिफल, कुंडली और महादशा। Today's Panchang, Moon-sign Rashifal, Kundli and Mahadasha in Hindi, English and German.">
+<meta name="theme-color" content="#12061c"><link rel="canonical" href="https://india-astro.com/">
+<link rel="stylesheet" href="schrift.css?v=30">
+<style>
+:root{color-scheme:light;--rani:#c2185b;--dunkel:#5c0a3c;--ringel:#ffb11f;--safran:#f4661b;--pfau:#00685f;--creme:#fff6e0;--tinte:#3a0a28;--leise:#7b4a5e;--linie:#f0cf95}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--creme);color:var(--tinte);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.gross{font-family:'Rozha One',Georgia,serif;font-weight:400;line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px)}h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:25px}p{margin:0;max-width:66ch}a{color:inherit}
+.in{max-width:1180px;margin:auto}.band{padding:clamp(48px,7vw,88px) max(5vw,16px);position:relative;overflow:clip}.kopf{margin-bottom:28px}.kopf p{margin-top:8px;font-size:18px}
+button,.btn,select,input{font:inherit;min-height:46px;border-radius:12px}button,.btn{cursor:pointer;border:0;padding:9px 20px;font-weight:700;background:var(--ringel);color:var(--tinte);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+select,input{width:100%;padding:9px 12px;border:2px solid var(--linie);background:#fff;color:var(--tinte)}label{display:block;font-weight:700}label>*{font-weight:400;margin-top:4px}
+:focus-visible{outline:4px solid #1fb6a8;outline-offset:2px}.klein{font-size:15px}[hidden]{display:none!important}
+.sym{font-family:'Segoe UI Symbol','Noto Sans Symbols','Noto Sans Symbols 2',sans-serif}
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--dunkel);color:#fff3d6;padding:8px max(5vw,16px)}header .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.logo{font:25px/1.2 'Rozha One',serif;text-decoration:none;margin-right:auto}nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;text-decoration:none;padding:8px 0;font-weight:700;font-size:16px}nav a:hover{color:var(--ringel)}
+.spr{display:flex;gap:4px}.spr button{min-height:40px;padding:4px 12px;background:transparent;color:inherit;font-size:15px}.spr button[aria-pressed=true]{background:var(--ringel);color:var(--tinte)}
+@media(max-width:760px){nav{order:3;flex:1 0 100%}}
+.hero{position:relative;background:linear-gradient(#5c0a3c,#c2185b 38%,#f4661b 70%,#ffc247);color:#fff;overflow:clip}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding:12px max(0px,1vw) 210px;position:relative;z-index:2;width:90vw}
+.hero p{font-size:20px;margin:16px 0 24px}.hero .kn{display:flex;gap:12px;flex-wrap:wrap}.hero .btn.zwei{background:#5c0a3c;color:#fff3d6}
+#rad{width:100%;max-width:560px;margin:auto;display:block;filter:drop-shadow(0 12px 26px #5c0a3c80)}#dreh{transform-origin:320px 320px;animation:drehen 240s linear infinite}#dreh:has(:focus-visible){animation-play-state:paused}@keyframes drehen{to{transform:rotate(360deg)}}#sonne{transform-origin:320px 320px;animation:drehen 60s linear infinite reverse}
+#dreh g{cursor:pointer}#dreh g:hover>.feld{fill:#ffc65c66}
+.halt{position:absolute;right:16px;bottom:14px;z-index:3;min-height:42px;background:#5c0a3cd9;color:#fff3d6;font-size:15px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);padding-bottom:180px}#rad{order:-1;max-width:340px}}
+</style>
+<header><div class="in"><a class="logo" href="#oben">INDIA·ASTRO <span data-t="ज्योतिष|Jyotish|Jyotish"></span></a>
+<nav><a href="#panchang" data-t="पंचांग|Panchang|Panchang"></a><a href="#rashifal" data-t="राशिफल|Rashifal|Rashifal"></a><a href="#kundli" data-t="कुंडली|Kundli|Kundli"></a><a href="#nakshatra" data-t="नक्षत्र|Nakshatras|Nakshatras"></a><a href="#graha" data-t="नवग्रह|Navagraha|Navagraha"></a><a href="#feste" data-t="त्योहार|Festivals|Feste"></a></nav>
+<div class="spr" id="spr"><button data-l="0" lang="hi">हिन्दी</button><button data-l="1" lang="en">English</button><span class="weitere"><button data-l="2" lang="de" aria-label="Deutsch">DE</button><button data-l="3" lang="fr" aria-label="Français">FR</button><button data-l="4" lang="es" aria-label="Español">ES</button><button data-l="5" lang="it" aria-label="Italiano">IT</button></span></div></div></header>
+<main>
+<section class="hero" id="oben"><div class="in"><div><h1 data-t="आज का आकाश क्या कहता है|What the sky says today|Was der Himmel heute sagt"></h1>
+<p id="heroText"></p><div class="kn"><a class="btn" href="#panchang" data-t="आज का पंचांग देखें|See today’s Panchang|Panchang von heute"></a><a class="btn zwei" href="#kundli" data-t="अपनी कुंडली बनाएँ|Create your Kundli|Kundli berechnen"></a></div></div>
+<svg id="rad" viewBox="0 0 640 640" role="group"></svg></div>
+<button class="halt" id="halt" aria-pressed="false"></button></section>
+
+<style>
+.pan{background:var(--ringel)}.wahl{display:flex;gap:16px;flex-wrap:wrap;align-items:end;justify-content:space-between}.wahl label{width:240px}
+.glied{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.glied div{background:var(--creme);border-radius:120px 120px 14px 14px;padding:52px 14px 20px;text-align:center;border:4px solid var(--dunkel);box-shadow:inset 0 0 0 5px var(--creme),inset 0 0 0 8px var(--safran)}.glied small{font-size:15px;color:var(--leise)}.glied b{display:block;font:25px/1.25 'Rozha One',serif;color:var(--rani);margin:4px 0}.glied p{font-size:15px;line-height:1.45}
+.tag{margin-top:30px;background:var(--dunkel);color:#fff3d6;border-radius:18px;padding:22px clamp(14px,3vw,30px) 26px}.leiste{position:relative;height:56px;border-radius:12px;background:linear-gradient(90deg,#f4661b,#ffd36b 45%,#ffd36b 55%,#c2185b);margin:12px 0 8px}.leiste i{position:absolute;top:0;bottom:0;border-radius:6px}.leiste .ra{background:#2a0620e6}.leiste .ab{background:#00897b}.leiste .jetzt{width:4px;top:-8px;bottom:-8px;background:#fff;box-shadow:0 0 0 2px var(--dunkel)}
+.zeiten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}.zeiten b{display:block;font-size:21px;line-height:1.3;color:#ffd36b}.zeiten i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px}.enden{display:flex;justify-content:space-between}
+@media(max-width:480px){.glied b{font-size:21px}}
+@media(max-width:900px){.glied{grid-template-columns:repeat(2,minmax(0,1fr))}.glied div:last-child{grid-column:1/-1}.zeiten{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band pan" id="panchang"><div class="in"><div class="kopf wahl"><div><h2 data-t="आज का पंचांग|Today’s Panchang|Panchang von heute"></h2><p id="panDatum"></p></div><label><span data-t="शहर|City|Stadt"></span><select id="stadt"></select></label></div>
+<div class="glied" id="glied"></div>
+<div class="tag"><div class="gross" style="font-size:24px" data-t="सूर्योदय से सूर्यास्त तक|From sunrise to sunset|Von Sonnenaufgang bis Sonnenuntergang"></div><div class="leiste" id="leiste"></div><div class="enden"><span id="auf"></span><span id="unter"></span></div><div class="zeiten" id="zeiten"></div></div></div></section>
+
+<style>
+.ras{background:var(--rani);color:#fff}.zwoelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.zwoelf button{display:block;padding:6px 6px 10px;background:#fff6e0;color:var(--tinte);border-radius:18px;transition:transform .2s;line-height:1.2}.zwoelf button:hover{transform:translateY(-5px) rotate(-1deg)}.zwoelf i{display:block;aspect-ratio:1;border-radius:13px;background:url(img/tierkreis.webp) 0 0/400% 300%;margin-bottom:8px}.zwoelf button[aria-pressed=true]{background:var(--ringel);box-shadow:0 0 0 4px #fff}.zwoelf small{display:block;font-weight:400;font-size:14px}
+.les{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;background:var(--dunkel);border-radius:22px;padding:clamp(20px,4vw,40px)}.les p.g{font-size:21px;line-height:1.5;margin:10px 0 14px}.mess{display:grid;gap:16px;align-content:center}.mess b{display:block}.punkte{display:flex;gap:6px;margin-top:5px}.punkte i{height:16px;flex:1;border-radius:8px;background:#fff3}.punkte i.an{background:var(--ringel)}.farbe{display:flex;align-items:center;gap:12px}.farbe i{width:44px;height:44px;border-radius:50%;border:3px solid #fff}
+@media(max-width:900px){.zwoelf{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.zwoelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.les{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ras" id="rashifal"><div class="in"><div class="kopf"><h2 data-t="आज का राशिफल|Today’s Rashifal|Rashifal für heute"></h2><p data-t="यह फल आपकी चंद्र राशि से देखा जाता है। राशि नहीं पता? नीचे कुंडली में देखें।|This is read from your Moon sign (Rashi). Don’t know it? Your Kundli below will show it.|Gelesen wird vom Mondzeichen (Rashi) aus. Du kennst deins nicht? Das Kundli weiter unten zeigt es."></p></div>
+<div class="zwoelf" id="zwoelf"></div><div class="les" id="les" aria-live="polite"></div></div></section>
+
+<style>
+.kun .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}.kun form{background:#fff;border:3px solid var(--ringel);border-radius:20px;padding:22px;display:grid;gap:14px}.zwei-sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.haken{display:flex;gap:10px;align-items:center;font-weight:400}.haken input{width:22px;min-height:22px;margin:0;flex:none}
+.stil{display:flex;gap:6px;margin-bottom:14px}.stil button{background:#ffe3a6;min-height:42px;font-size:16px}.stil button[aria-pressed=true]{background:var(--rani);color:#fff}.karte{width:100%;max-width:520px;display:block;margin:0 auto 22px}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}.drei div{border-radius:16px;padding:16px;color:#fff;background:var(--rani)}.drei div:nth-child(2){background:var(--pfau)}.drei div:nth-child(3){background:#a63c00}.drei b{display:block;font:24px/1.25 'Rozha One',serif}.drei p{font-size:16px;line-height:1.45;margin-top:4px}
+.gt{width:100%;border-collapse:collapse}.gt th,.gt td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--linie)}.dasha{display:grid;gap:7px;margin:14px 0}.dasha div{display:grid;grid-template-columns:78px 1fr 118px;gap:10px;align-items:center}.dasha i{display:block;height:24px;border-radius:12px}.dasha .an{font-weight:700}.dasha .an i{box-shadow:0 0 0 3px var(--creme),0 0 0 6px var(--tinte)}.dasha span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:860px){.kun .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.drei{grid-template-columns:minmax(0,1fr)}.gt{font-size:15px}.gt th,.gt td{padding:7px 3px}}
+</style>
+<section class="band kun" id="kundli"><div class="in"><div class="kopf"><h2 data-t="आपकी जन्म कुंडली|Your birth chart (Kundli)|Dein Kundli"></h2><p data-t="लग्न, चंद्र राशि, नक्षत्र और विंशोत्तरी महादशा। आपका जन्म विवरण आपके ब्राउज़र से बाहर नहीं जाता।|Lagna, Moon sign, Nakshatra and Vimshottari Mahadasha. Your birth details never leave your browser.|Lagna, Mondzeichen, Nakshatra und Vimshottari Mahadasha. Deine Geburtsdaten bleiben in deinem Browser."></p></div>
+<div class="wrap"><div><form id="form"><label><span data-t="जन्म तिथि|Date of birth|Geburtsdatum"></span><input type="date" id="gDatum" min="1900-01-01" max="2099-12-31" value="1990-08-15" required></label>
+<div class="zwei-sp"><label><span data-t="जन्म समय|Time of birth|Geburtszeit"></span><input type="time" id="gZeit" value="06:30" required></label><label><span data-t="जन्म स्थान|Place of birth|Geburtsort"></span><select id="gOrt"></select></label></div>
+<div id="koord" hidden><div class="zwei-sp"><label><span data-t="अक्षांश|Latitude|Breite"></span><input type="number" id="gLat" step="0.01" min="-66" max="66" value="26.85"></label><label><span data-t="देशांतर|Longitude|Länge"></span><input type="number" id="gLon" step="0.01" min="-180" max="180" value="80.95"></label></div><label style="margin-top:12px"><span data-t="समय क्षेत्र|Time zone|Zeitzone"></span><select id="gZone"></select></label></div>
+<label class="haken"><input type="checkbox" id="gOhne"><span data-t="जन्म समय नहीं पता|I don’t know the time|Uhrzeit nicht bekannt"></span></label>
+<button data-t="कुंडली बनाएँ|Create Kundli|Kundli berechnen"></button><p class="klein" id="bsp"></p></form><figure class="weiser"><i role="img" aria-label="Varāhamihira"></i><figcaption data-t="वराहमिहिर (लगभग 505–587), उज्जैन के खगोलशास्त्री और ज्योतिषी। चित्र कृत्रिम बुद्धिमत्ता से बना है।|Varāhamihira (about 505–587), astronomer and astrologer from Ujjain. AI picture, not a historical portrait.|Varāhamihira (etwa 505–587), Astronom und Astrologe aus Ujjain. KI-Bild, kein historisches Porträt."></figcaption></figure></div>
+<div id="aus" aria-live="polite"></div></div></div></section>
+
+<style>
+.nak{background:var(--pfau);color:#fff}.n27{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:9px}.n27 button{display:block;min-height:88px;padding:6px 2px;border-radius:50% 50% 12px 12px;background:#0b8277;color:#fff;font-size:15px;line-height:1.2;overflow-wrap:anywhere}.n27 b{display:block;font:22px 'Rozha One',serif;color:#ffd36b}.n27 .jetzt{background:var(--safran)}.n27 [aria-pressed=true]{background:#fff6e0;color:var(--tinte)}.n27 [aria-pressed=true] b{color:var(--rani)}
+.ninfo{margin-top:22px;background:#00453f;border-radius:20px;padding:24px}.ninfo p{font-size:19px;margin-top:6px}
+@media(max-width:900px){.n27{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:520px){.n27{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band nak" id="nakshatra"><div class="in"><div class="kopf"><h2 data-t="सत्ताईस नक्षत्र|The 27 Nakshatras|Die 27 Mondhäuser"></h2><p data-t="चंद्रमा लगभग सत्ताईस दिनों में सभी नक्षत्रों से गुज़रता है। केसरिया रंग में आज का नक्षत्र है।|The Moon passes through all of them in about 27 days. Today’s Nakshatra is orange.|In gut 27 Tagen durchläuft der Mond sie alle. Das Mondhaus von heute ist orange."></p></div><div class="n27" id="n27"></div><div class="ninfo" id="ninfo" aria-live="polite"></div></div></section>
+
+<style>
+.gra{background:#2b0a3a;color:#fff}.neun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}.neun div{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}.neun i{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:36px;box-shadow:inset -12px -12px 22px #0007,0 0 26px #ffffff2e;animation:schweben 5s ease-in-out infinite alternate}.neun div:nth-child(2n) i{animation-duration:6.4s}.neun div:nth-child(3n) i{animation-duration:7.3s}@keyframes schweben{from{transform:translateY(-5px)}to{transform:translateY(6px)}}.neun b{font:25px/1.2 'Rozha One',serif;display:block}.neun p{line-height:1.4}.neun small{font-size:15px;color:#ffd36b}
+@media(max-width:860px){.neun{grid-template-columns:1fr 1fr}}@media(max-width:560px){.neun{grid-template-columns:minmax(0,1fr)}}
+.fes{background:linear-gradient(#ffd36b,#ffb11f)}.fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.fl li{border-radius:18px;padding:18px;color:#fff}.fl b{display:block;font:25px/1.2 'Rozha One',serif;margin:2px 0 6px}.fl p{font-size:16px;line-height:1.45}.fl .naechst{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--dunkel)}
+@media(max-width:900px){.fl{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fl{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--dunkel);color:#fff3d6;padding:36px max(5vw,16px)}footer .in{display:grid;gap:12px}footer div div{display:flex;gap:8px 24px;flex-wrap:wrap}
+</style><link rel="stylesheet" href="nacht.css?v=30">
+<section class="band gra" id="graha"><div class="in"><div class="kopf"><h2 data-t="नवग्रह|The nine Grahas|Die neun Grahas"></h2><p data-t="हर ग्रह का अपना रंग और अपना वार है। राहु और केतु चंद्रमा के पात हैं।|Each Graha has its colour, most have a weekday. Rahu and Ketu are the nodes of the Moon.|Jeder Graha hat seine Farbe, die meisten auch einen Wochentag. Rahu und Ketu sind die Mondknoten."></p></div><div class="neun" id="neun"></div></div></section>
+<section class="band fes" id="feste"><div class="in"><div class="kopf"><h2 data-t="त्योहार 2027|Festivals 2027|Feste 2027"></h2><p data-t="तिथियाँ भारतीय समय के अनुसार। क्षेत्र और परंपरा से एक दिन का अंतर हो सकता है।|Dates follow Indian time. They can differ by a day between regions and traditions.|Die Daten gelten für Indien. Je nach Region und Tradition kann es einen Tag Unterschied geben."></p></div><ul class="fl" id="fl"></ul></div></section>
+</main>
+<footer><div class="in"><p data-t="ज्योतिष यहाँ सांस्कृतिक परंपरा और आत्मचिंतन के रूप में दिखाया गया है। इसका वैज्ञानिक प्रमाण नहीं है। स्वास्थ्य, धन या क़ानून के प्रश्नों के लिए विशेषज्ञ से मिलें।|Jyotish is shown here as a cultural tradition and for reflection. It is not scientifically proven. For health, money or legal questions, please ask a professional.|Jyotish wird hier als Kulturtradition und zum Nachdenken gezeigt. Wissenschaftlich belegt ist es nicht. Bei Fragen zu Gesundheit, Geld oder Recht wende dich an Fachleute."></p><div><a href="rechtliches.html" data-t="विधिक सूचना|Legal|Rechtliches"></a><a href="https://eu-astro.com/en/" data-h="https://eu-astro.com/en/|https://eu-astro.com/en/|https://eu-astro.com/|https://eu-astro.com/fr/|https://eu-astro.com/en/|https://eu-astro.com/en/" data-t="पश्चिमी ज्योतिष: EU-ASTRO|Western astrology: EU-ASTRO|Westliche Astrologie: EU-ASTRO"></a><a href="https://usa-astro.com/" data-t="अमेरिका में ज्योतिष|Astrology in the USA|Astrologie in den USA"></a><a href="https://myburano.com/burano/?lang=en" data-h="https://myburano.com/burano/?lang=en|https://myburano.com/burano/?lang=en|https://myburano.com/burano/?lang=de|https://myburano.com/burano/?lang=fr|https://myburano.com/burano/?lang=es|https://myburano.com/burano/?lang=it" rel="noopener" data-t="वेनिस के पास छुट्टियाँ: MyBurano|Holidays near Venice: MyBurano|Urlaub bei Venedig: MyBurano"></a></div></div></footer>
+<script src="himmel.js?v=30"></script><script src="daten.js?v=30"></script><script src="sprachen.js?v=32"></script><script src="seite.js?v=30"></script><script src="licht.js?v=30"></script>
+<script src="zaehler.js" defer></script>
+</body>
+</html>

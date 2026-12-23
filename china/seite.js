@@ -1,7 +1,7 @@
 "use strict";
 {
 const $=i=>document.getElementById(i),TAG=864e5,{mod,jdn,vonJdn}=KAL;
-let L=1;try{const g=localStorage.getItem("cn_sprache");if(g!==null&&"012345".includes(g))L=+g;else{const i=SPR.indexOf((navigator.language||"en").slice(0,2));L=i<0?1:i}}catch(e){}
+let L=1;if(document.documentElement.dataset.l)L=+document.documentElement.dataset.l;else try{const g=localStorage.getItem("cn_sprache");if(g!==null&&"012345".includes(g))L=+g;else{const i=SPR.indexOf((navigator.language||"en").slice(0,2));L=i<0?1:i}}catch(e){}
 const merk=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},t=a=>a[L],w=k=>W[k][L],gross=s=>s[0].toUpperCase()+s.slice(1);
 /* ---------- Namen ---------- */
 const GZ=n=>STAMM[n%10]+ZWEIG[n%12],el=n=>Math.floor(n%10/2);
