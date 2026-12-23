@@ -216,35 +216,75 @@
   "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "moehre": {
-  "titel": "File:Vegetable-Carrot-Bundle-wStalks.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/1280px-Vegetable-Carrot-Bundle-wStalks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "seite": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
-  "autor": "Evan-Amos",
-  "lizenz": "Public domain",
-  "lizenz_url": ""
+  "titel": "File:Carrots at Ljubljana Central Market.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Carrots_at_Ljubljana_Central_Market.JPG/1280px-Carrots_at_Ljubljana_Central_Market.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Carrots_at_Ljubljana_Central_Market.JPG",
+  "autor": "domdomegg",
+  "lizenz": "CC BY 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by/4.0"
  },
  "tomate": {
-  "titel": "File:Tomato je.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/1280px-Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "seite": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
-  "autor": "Softeis",
-  "lizenz": "CC BY-SA 3.0",
-  "lizenz_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+  "titel": "File:2012 08 05 030 Tomaten.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2012_08_05_030_Tomaten.jpg/1280px-2012_08_05_030_Tomaten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:2012_08_05_030_Tomaten.jpg",
+  "autor": "Friedrich Haag",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "weisskohl": {
-  "titel": "File:White Cabbage Field in Sitakunda.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/White_Cabbage_Field_in_Sitakunda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "seite": "https://commons.wikimedia.org/wiki/File:White_Cabbage_Field_in_Sitakunda.jpg",
-  "autor": "Muhammad Noman",
-  "lizenz": "CC BY-SA 3.0",
-  "lizenz_url": "http://creativecommons.org/licenses/by-sa/3.0/"
- },
- "zucchini": {
-  "titel": "File:CSA-Striped-Zucchini.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CSA-Striped-Zucchini.jpg/1280px-CSA-Striped-Zucchini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "seite": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
-  "autor": "Evan-Amos",
+  "titel": "File:Brassica oleracea 2011 G1.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Brassica_oleracea_2011_G1.jpg/1280px-Brassica_oleracea_2011_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_2011_G1.jpg",
+  "autor": "George Chernilevsky",
   "lizenz": "Public domain",
   "lizenz_url": ""
+ },
+ "zucchini": {
+  "titel": "File:Zucchini in basket 2021 G1.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Zucchini_in_basket_2021_G1.jpg/1280px-Zucchini_in_basket_2021_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Zucchini_in_basket_2021_G1.jpg",
+  "autor": "George Chernilevsky",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "lauch": {
+  "titel": "File:Allium ampeloprasum var. porrum 'Farinto' (1).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Allium_ampeloprasum_var._porrum_%27Farinto%27_%281%29.jpg/1280px-Allium_ampeloprasum_var._porrum_%27Farinto%27_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Allium_ampeloprasum_var._porrum_%27Farinto%27_(1).jpg",
+  "autor": "Rasbak",
+  "lizenz": "CC BY-SA 3.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "lavendel": {
+  "titel": "File:HteProvenceLavendelfeld1.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/HteProvenceLavendelfeld1.jpg/1280px-HteProvenceLavendelfeld1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:HteProvenceLavendelfeld1.jpg",
+  "autor": "Ziegler175",
+  "lizenz": "CC BY-SA 3.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "mais": {
+  "titel": "File:Maiskolben-20170916-RM-170343.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Maiskolben-20170916-RM-170343.jpg/1280px-Maiskolben-20170916-RM-170343.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Maiskolben-20170916-RM-170343.jpg",
+  "autor": "Reinhold Möller Ermell",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "petersilie": {
+  "titel": "File:Petroselinum crispum (parsley), curly parsley forming a dense clump of bright green, crinkled leaves (SaatPilot).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Petroselinum_crispum_%28parsley%29%2C_curly_parsley_forming_a_dense_clump_of_bright_green%2C_crinkled_leaves_%28SaatPilot%29.jpg/1280px-Petroselinum_crispum_%28parsley%29%2C_curly_parsley_forming_a_dense_clump_of_bright_green%2C_crinkled_leaves_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_(parsley),_curly_parsley_forming_a_dense_clump_of_bright_green,_crinkled_leaves_(SaatPilot).jpg",
+  "autor": "Steffen Bauer SaatPilot",
+  "lizenz": "CC BY 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "tulpe": {
+  "titel": "File:Tulipe des jardins (Tulipa gesneriana) ouverte vers midijpg.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tulipe_des_jardins_%28Tulipa_gesneriana%29_ouverte_vers_midijpg.jpg/1280px-Tulipe_des_jardins_%28Tulipa_gesneriana%29_ouverte_vers_midijpg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "seite": "https://commons.wikimedia.org/wiki/File:Tulipe_des_jardins_(Tulipa_gesneriana)_ouverte_vers_midijpg.jpg",
+  "autor": "JackyM59",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0"
  }
 }
